@@ -40,6 +40,21 @@ Bilan des 9 premières vidéos (15–16 nov. 2026, 509 abonnés) : ~25 400 vues,
 
 Avant d'écrire : relever dans Metricool (marque LE 71, réseau tiktok, connecteur posts : TKPO02 date, TKPO05 description, TKPO06 durée, TKPO07 vues, TKPO08 j'aime, TKPO09 commentaires, TKPO10 partages ; évolution : TKEV07 abonnés) les vidéos des 7 derniers jours. Ajouter une ligne datée dans STATS.md du dépôt (abonnés, meilleure vidéo, vues/partages des dernières vidéos). Le lundi soir : analyse de la semaine et mise à jour des sections 2 bis et 2 ter de ce guide dans le dépôt (fichier LECONS.md), en comparant formats, durées, thèmes et horaires. **Reproduire ce qui marche** (thème, durée, accroche, type de question) avant de corriger le reste.
 
+## 2 quinquies. Ligne éditoriale — fil conducteur et sujets qui font réagir (demande de l'éditeur, 22 nov. 2026)
+
+S'applique au Réveil 71 et au 20 heures du 71 (la veille ALERTE 71 garde ses critères stricts de la section 5 bis). Prioritaire pour le choix et l'écriture des sujets.
+
+1. **Tenir compte de tous les éléments** : ce guide en entier (charte sombre, règle des 10 secondes, accroche, question, diction, sources), les statistiques récentes, HISTORIQUE.md et le protocole IA v2.1 de LE 71 (exactitude avant audience).
+2. **Un fil conducteur** : le flash raconte une histoire cohérente, pas une liste de brèves.
+   - Choisir le fil du jour : un territoire, un thème (la route, l'hiver, l'emploi, la santé) ou « ce qui change pour vous aujourd'hui ». L'annoncer dans l'accroche ou le sommaire.
+   - Relier les sujets (et la météo) par des transitions de Léa qui ont du sens : « Toujours sur les routes… », « Et puisqu'on parle de Montceau… », « Avant de prendre la voiture, la météo… ».
+   - **Suivi dans le temps** : quand une info des jours précédents évolue, la reprendre (« On vous en parlait hier… ») grâce à HISTORIQUE.md ; le Réveil 71 peut annoncer ce que le 20 heures suivra.
+   - La question finale découle du fil.
+   - Jamais de lien forcé ou inexact : si deux sujets n'ont rien en commun, une transition simple et honnête.
+3. **Les sujets qui font le plus réagir** : parmi les infos vérifiées, prioriser celles qui touchent le quotidien et font partager ou commenter — sécurité, accidents, routes et circulation, appels à témoins, faits marquants près de chez soi, décisions qui changent la vie (prix, fermetures, services publics, santé, écoles, commerces), projets qui divisent l'opinion locale. Repères (15–21 nov.) : ces sujets, en 27 à 44 s, font 16 000 à 36 000 vues et jusqu'à 287 partages ; les Réveil 71 multi-sujets d'agenda restent entre 600 et 5 000 vues, l'institutionnel sans angle concret sous 2 500. Repérer ce qui fait déjà réagir dans les sources (articles les plus lus ou commentés du JSL, sujets repris par plusieurs médias). La question finale invite à témoigner ou à donner son avis, sans polariser.
+4. **Limites non négociables** : faire réagir n'est jamais faire du sensationnalisme. Pas d'accroche trompeuse, d'exagération, de détail sordide, de nom de personne privée, de rumeur, ni de sujet choisi pour indigner sans intérêt local. Neutralité politique. Une info vérifiée moins « réactive » passe toujours avant une info douteuse.
+5. **Traçabilité** : HISTORIQUE.md note le fil conducteur de chaque flash ; le compte rendu à l'éditeur indique le fil choisi et pourquoi chaque sujet a été retenu.
+
 ## 3. Règles éditoriales (non négociables)
 
 1. **2 sujets, 3 maximum** par flash, annoncés dans un sommaire au début.
