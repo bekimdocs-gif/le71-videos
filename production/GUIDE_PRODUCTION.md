@@ -14,11 +14,13 @@ Bible de la rédaction et de la production. Toute session (manuelle ou programm�
 
 | Rendez-vous | Format moteur | Publication | Préparation | Contenu |
 |---|---|---|---|---|
-| **Le Réveil 71** (lun–sam) | `matin` | 8h00 (depuis le 19 nov. 2026) | ~6h45 | Ce qui se passe AUJOURD'HUI (événements, travaux, circulation, grèves, marchés) + 1 fait marquant de la veille/nuit |
-| **Le 20h du 71** (lun–sam) | `soir` | 20h00 | ~18h45 | Bilan : les 2 ou 3 infos importantes de la journée dans le 71 |
+| **Le Réveil 71** (lun–ven) | `matin` | 8h00 (depuis le 19 nov. 2026) | ~6h45 | Ce qui se passe AUJOURD'HUI (événements, travaux, circulation, grèves, marchés) + 1 fait marquant de la veille/nuit |
+| **Le 20h du 71** (lun–ven) | `soir` | 20h00 | ~18h45 | Bilan : les 2 ou 3 infos importantes de la journée dans le 71 |
 | **La météo de la semaine** (dimanche) | `meteo` | 18h30 | ~17h15 | Prévisions lundi→dimanche, carte des villes |
+| **ALERTE 71** (tous les jours) | `alerte` | dès que justifiée | — | **2 alertes au maximum par jour** (section 5 bis) |
+| **Calendrier de l'Avent** (1er–24 déc.) | à part | publié par l'éditeur | — | Une case par jour (voir CALENDRIER_AVENT) |
 
-Le dimanche, la météo remplace le 20h. Pas de Réveil 71 le dimanche.
+**Rythme (décision de l'éditeur, 22 nov. 2026)** : Réveil 71 et 20 heures du lundi au vendredi. **Week-end calme** : pas de Réveil ni de 20 heures le samedi et le dimanche ; seulement la météo de la semaine le dimanche, et une ALERTE 71 s'il y en a une. Le vendredi, le 20 heures se termine par « …et rendez-vous dimanche soir pour la météo de la semaine ! ».
 
 ## 2 bis. Ce qui fonctionne — À REPRODUIRE (mis à jour à partir des statistiques)
 
@@ -160,6 +162,8 @@ Même structure que `soir`, avec 1 seul sujet (2 au maximum), `voix` = {"intro":
 ## 5 bis. ALERTE 71 — quand la déclencher
 
 Uniquement pour un événement **important, récent (moins de 6 h), vérifié par au moins une source fiable datée**, qui concerne directement les habitants du 71 : accident grave ou fermeture d'un grand axe (RCEA/N79/N70, A6, A39, N80…), incendie important, intempéries avec vigilance orange/rouge Météo-France, coupure majeure (eau, électricité, transports), alerte des autorités (préfecture, gendarmerie). Jamais : rumeur, info non confirmée, détail sordide, nom de victime ou de suspect. En cas de doute : pas d'alerte, le sujet peut entrer dans le prochain flash.
+
+**Plafond : 2 ALERTE 71 au maximum par jour** (jour calendaire, heure de Paris ; décision de l'éditeur du 22 nov. 2026). Si 2 alertes ont déjà été publiées ou programmées dans la journée, on n'en produit pas de troisième : le sujet va dans le prochain flash, et si c'est un danger immédiat pour la population, on prévient l'éditeur par notification sans publier.
 
 ## 6. Contrôle qualité avant publication
 
