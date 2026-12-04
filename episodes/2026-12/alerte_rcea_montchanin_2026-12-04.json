@@ -1,0 +1,30 @@
+{
+ "format": "alerte",
+ "date_label": "Ven. 4 déc.",
+ "voice_speed": 1.0,
+ "accroche": "Accident sur la RCEA à Montchanin",
+ "question": "Vous prenez la RCEA ce vendredi ?",
+ "ticker": "ALERTE 71  •  RCEA à Montchanin : voiture contre poids lourd  •  Une seule voie sens Paray → Chalon  •  Abonnez-vous à LE 71 Flash News  •",
+ "voix": {
+  "intro": "Alerte trafic sur la RCEA, à Montchanin.",
+  "fin": "Vous prenez la RCEA ce vendredi ? Dites-le en commentaire, et abonnez-vous à LE 71 pour être alerté."
+ },
+ "items": [
+  {
+   "tag": "MONTCHANIN",
+   "band": "VEN. 4 DÉC. · DÉBUT D'APRÈS-MIDI",
+   "short": "Accident sur la RCEA",
+   "title": "Voiture contre poids lourd sur la RCEA",
+   "desc": "Le conducteur de la voiture, 39 ans, légèrement blessé. Circulation sur une seule voie, sens Paray → Chalon.",
+   "place": "RCEA, Montchanin",
+   "commune": "Montchanin",
+   "theme": "secours",
+   "source": "Le JSL",
+   "voix": "Ce vendredi, en début d'après-midi, une voiture et un poids lourd sont entrés en collision. Le conducteur de la voiture, un homme de 39 ans, a été légèrement blessé. Il a été transporté à l'hôpital de Montceau-les-Mines. La circulation est réduite à une seule voie, dans le sens Paray-le-Monial vers Chalon-sur-Saône. Prudence si vous passez par là, et partagez à ceux qui prennent cette route.",
+   "lonlat": [
+    4.55,
+    46.65
+   ]
+  }
+ ]
+}
