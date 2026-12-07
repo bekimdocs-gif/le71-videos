@@ -1,0 +1,47 @@
+{
+ "format": "soir",
+ "date_label": "Lun. 7 déc.",
+ "voice_speed": 1.05,
+ "accroche": "Le masque redevient obligatoire à l'hôpital",
+ "question": "Vous avez rendez-vous à l'hôpital cette semaine ?",
+ "ticker": "Le 20h du 71  •  L'essentiel de la journée en Saône-et-Loire  •  Abonnez-vous à LE 71 Flash News  •",
+ "voix": {
+  "intro": "Le masque redevient obligatoire à l'hôpital. Salut, je suis Léa, voici le 20 heures du 71.",
+  "sommaire": "Au sommaire : le masque à l'hôpital, et Chalon qui s'illumine.",
+  "fin": "Vous avez rendez-vous à l'hôpital cette semaine ? C'était le 20 heures du 71. Abonnez-vous pour être prévenu des routes coupées et des alertes dans le 71… et rendez-vous demain matin pour le Réveil 71 !"
+ },
+ "items": [
+  {
+   "tag": "SANTÉ",
+   "band": "DEPUIS CE LUNDI 7 DÉC.",
+   "short": "Le masque à l'hôpital",
+   "title": "Le masque obligatoire à l'hôpital",
+   "desc": "Visiteurs, patients et personnels, face à la grippe, au VRS et au Covid.",
+   "place": "Hôpitaux du GHT, Chalon, Montceau, Autun",
+   "commune": "Chalon-sur-Saône",
+   "theme": "sante",
+   "source": "Montceau News · GHT (07/12/2026)",
+   "voix": "Si vous allez à l'hôpital, prévoyez un masque. Depuis ce lundi, il est obligatoire à Chalon, Montceau, Autun, Chagny et La Guiche. Visiteurs, patients, personnels : tout le monde est concerné, face à la grippe, au V R S et au Covid. Partagez à vos proches qui vont à l'hôpital.",
+   "lonlat": [
+    4.853,
+    46.781
+   ]
+  },
+  {
+   "tag": "CHALON",
+   "band": "MARDI 8 DÉC. · DÈS 17H",
+   "short": "Chalon s'illumine demain",
+   "title": "Chalon fête les lumières demain",
+   "desc": "Inauguration des illuminations de Noël, place du Port Villiers.",
+   "place": "Place du Port Villiers, Chalon-sur-Saône",
+   "commune": "Chalon-sur-Saône",
+   "theme": "generic",
+   "source": "Département 71 / Unidivers",
+   "voix": "Plus doux, à Chalon : demain soir, fête des lumières et inauguration des illuminations de Noël, place du Port Villiers, dès 17 heures.",
+   "lonlat": [
+    4.853,
+    46.781
+   ]
+  }
+ ]
+}
