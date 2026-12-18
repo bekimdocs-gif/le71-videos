@@ -18,6 +18,11 @@ if ! fc-list | grep -qi "Inter"; then
   done
 fi
 fc-cache -f >/dev/null
+# voix de secours de Noah (masculine)
+for e in onnx onnx.json; do
+  [ -f "$KIT/voice/fr_FR-tom-medium.$e" ] || curl -sSfL -o "$KIT/voice/fr_FR-tom-medium.$e" \
+    "https://huggingface.co/rhasspy/piper-voices/resolve/main/fr/fr_FR/tom/medium/fr_FR-tom-medium.$e"
+done
 for e in onnx onnx.json; do
   [ -f "$KIT/voice/fr_FR-siwis-medium.$e" ] || curl -sSfL -o "$KIT/voice/fr_FR-siwis-medium.$e" \
     "https://huggingface.co/rhasspy/piper-voices/resolve/main/fr/fr_FR/siwis/medium/fr_FR-siwis-medium.$e"

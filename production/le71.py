@@ -1092,7 +1092,7 @@ def scene_meteo_carte(ctx, t, dur):
         text(ctx, lbl, 0, 34, "Inter", 28, WHITE, "c", italic=False, bold=True)
         rect(ctx, -46, 50, 92, 62, RED); text(ctx, f"{v['tmax']}°", 4, 100, BLACK_F, 56, WHITE, "c")
         ctx.restore()
-    text(ctx, "Source : " + mt.get("source", "Météo-France") + " · Présenté par Léa", 60, 1560, "Inter", 28, MUTE, italic=False, bold=True)
+    text(ctx, "Source : " + mt.get("source", "Météo-France") + " · Présenté par " + PRES["nom"], 60, 1560, "Inter", 28, MUTE, italic=False, bold=True)
     rect(ctx, 0, H - 28, W, 28, RED)
     wipe_in(ctx, t); wipe_out(ctx, t, dur)
 
@@ -1243,8 +1243,17 @@ def scene_couverture(ctx, t=0, dur=0):
     # 5. hors grille (plein écran seulement) : la signature du compte
     text(ctx, "@flashnews71000", W / 2, 1800, "Inter", 34, (.55, .55, .55), "c", italic=False, bold=True)
 
-# ---------- voix (Piper, voix française douce) ----------
-VOICE = os.environ.get("LE71_VOICE", os.path.join(HERE, "voice", "fr_FR-siwis-medium.onnx"))
+# ---------- présentateur et voix ----------
+# Depuis le 18/12/2026, le présentateur est NOAH (homme), à la place de Léa.
+# voice/presentateur.json : {"nom": "Noah", "ref": "noah_ref.wav", "piper": "fr_FR-tom-medium"}
+#   - ref   : enregistrement de référence cloné par OmniVoice (+ même nom en .txt = texte exact lu)
+#   - piper : voix de secours (masculine) si la référence manque ou si OmniVoice plante
+PRES = {"nom": "Noah", "ref": "noah_ref.wav", "piper": "fr_FR-tom-medium"}
+try:
+    PRES.update(json.load(open(os.path.join(HERE, "voice", "presentateur.json"), encoding="utf-8")))
+except FileNotFoundError:
+    pass
+VOICE = os.environ.get("LE71_VOICE", os.path.join(HERE, "voice", PRES["piper"] + ".onnx"))
 
 import re as _re
 # Prononciation : nom tel qu'écrit -> orthographe lue par la synthèse (à compléter si un nom est mal dit).
@@ -1252,7 +1261,8 @@ import re as _re
 PRONONCIATION = {}
 
 def diction(s):
-    """Léa ne lit jamais « 20h » : on écrit les heures en toutes lettres pour la synthèse."""
+    """Le présentateur ne lit jamais « 20h » : on écrit les heures en toutes lettres pour la synthèse."""
+    s = _re.sub(r"\bLéa\b", PRES["nom"], s)            # anciens textes : « je suis Léa » -> « je suis Noah »
     for nom, lu in {**PRONONCIATION, **(EP.get("prononciation") or {})}.items():
         s = _re.sub(rf"(?<![\w-]){_re.escape(nom)}(?![\w-])", lu, s)
     s = _re.sub(r"\b(\d{1,2})\s?[hH]\s?(\d{2})\b", lambda m: f"{int(m.group(1))} heures {int(m.group(2))}", s)
@@ -1269,10 +1279,10 @@ def diction(s):
     s = _re.sub(r"\bA\s?(\d{1,2})\b", r"A \1", s)
     return s
 
-# ---------- voix de Léa : OmniVoice (clone de la voix créée dans VoiceStudio), repli Piper ----------
-# La voix de référence est dans voice/lea_ref.wav (+ voice/lea_ref.txt = texte exact lu).
-# LE71_TTS=piper force l'ancienne voix. Si OmniVoice n'est pas installé ou plante, Piper prend le relais.
-LEA_REF = os.path.join(HERE, "voice", "lea_ref.wav")
+# ---------- voix du présentateur : OmniVoice (clone de l'enregistrement de référence), repli Piper ----------
+# La voix de référence est voice/<PRES["ref"]> (+ le même nom en .txt = texte exact lu).
+# LE71_TTS=piper force la voix de secours. Si OmniVoice n'est pas installé ou plante, Piper prend le relais.
+LEA_REF = os.path.join(HERE, "voice", PRES["ref"])
 LEA_SR = 24000
 _LEA = {"model": None, "prompt": None, "off": os.environ.get("LE71_TTS", "lea").lower() == "piper"}
 
@@ -1311,7 +1321,7 @@ def _tts_piper(textv, out):
     raw = out[:-4] + ".piper.wav"
     subprocess.run([sys.executable, "-m", "piper", "-m", VOICE, "--length-scale", str(EP.get("voice_speed", 1.05)),
                     "--sentence-silence", "0.12", "-f", raw], input=textv.encode(), check=True, capture_output=True)
-    # même fréquence que la voix de Léa, pour pouvoir mélanger les scènes sans souci
+    # même fréquence que la voix clonée, pour pouvoir mélanger les scènes sans souci
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", raw, "-ar", str(LEA_SR), "-ac", "1", out], check=True)
 
 def tts(textv, out):
@@ -1321,7 +1331,10 @@ def tts(textv, out):
             _tts_lea(textv, out)
         except Exception as e:
             _LEA["off"] = True
-            print("ATTENTION : voix de Léa (OmniVoice) indisponible, repli sur Piper :", repr(e)[:300], file=sys.stderr)
+            print(f"ATTENTION : voix de {PRES['nom']} (OmniVoice) indisponible, repli sur Piper :", repr(e)[:300], file=sys.stderr)
+    if not _LEA["off"] and not os.path.exists(LEA_REF) and not _LEA.get("dit"):
+        _LEA["dit"] = True
+        print(f"ATTENTION : référence {PRES['ref']} absente, voix de secours Piper ({PRES['piper']}) utilisée", file=sys.stderr)
     if _LEA["off"] or not os.path.exists(out):
         _tts_piper(textv, out)
     w = wave.open(out); d = w.getnframes() / w.getframerate(); w.close(); return d

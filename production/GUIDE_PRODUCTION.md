@@ -5,7 +5,7 @@ Bible de la rédaction et de la production. Toute session (manuelle ou programm�
 ## 1. Identité
 
 - **Média** : LE 71 Flash News — actualité locale de la Saône-et-Loire, vidéos verticales 9:16 pour TikTok (@flashnews71000).
-- **Présentatrice** : **Léa**, journaliste en Saône-et-Loire. Voix douce, posée, professionnelle, bien articulée. Sympathique et proche, jamais familière. Elle vouvoie (« vous »).
+- **Présentateur** : **Noah**, journaliste en Saône-et-Loire (depuis le 19 déc. 2026, à la place de Léa ; décision de l'éditeur du 18/12). Voix posée, professionnelle, bien articulée. Sympathique et proche, jamais familier. Il vouvoie (« vous »). Ne plus jamais écrire « Léa » dans une voix (le moteur remplace de toute façon « Léa » par « Noah »).
 - **Charte (depuis le 17 nov. 2026) : mise en page « sombre »**, mélange des deux premières présentations. Fond sombre sur toute la vidéo (les boutons TikTok — j'aime, commentaires, partages — restent lisibles) ; transitions « breaking news » (volet rouge en biais avec le logo LE 71) entre chaque partie ; carte du 71 en 3D, grande, sur chaque sujet (repère sur la commune ~3 s, puis l'illustration) et au sommaire ; titres en blanc, rouge réservé aux bandeaux et mots forts ; aucun texte dans la colonne de droite (x > 920, y 850→1560) ni sous y 1565 (légende TikTok) ; météo, écran de fin et couverture en sombre. Titres Barlow Condensed italique, textes Inter. Le générique « LE 71 · FLASH NEWS · SAÔNE-ET-LOIRE » ouvre TOUJOURS la vidéo, identique d'une vidéo à l'autre. L'ancienne charte rouge sur fond blanc n'est plus utilisée.
 - **Météo du jour dans le Réveil 71** (à inclure chaque matin, depuis le 18 nov. 2026) : ajouter à l'épisode `"meteo": {"titre1": "LA MÉTÉO", "titre2": "DU JOUR", "periode": "…", "source": "…", "villes": [...]}` et `voix.meteo` ; la page s'insère après le sommaire. `sommaire_items` (liste de {tag, short}) permet d'afficher la météo dans le sommaire. **Villes demandées par l'éditeur, toujours ces 6, dans cet ordre** : `{"nom": "Digoin"}`, `{"nom": "Paray-le-Monial", "label": "Paray"}`, `{"nom": "Montceau-les-Mines", "label": "Montceau"}`, `{"nom": "Autun"}`, `{"nom": "Chalon-sur-Saône", "label": "Chalon"}`, `{"nom": "Mâcon"}` — chacune avec `ciel` et `tmax` du jour, valeurs relevées ville par ville (aucune valeur estimée ou recopiée d'une ville voisine). Le moteur écarte automatiquement les étiquettes trop proches (Digoin/Paray, Autun/Montceau) avec un trait de rappel ; un réglage manuel reste possible avec `"decal": [dx, dy]`. `voix.meteo` : 2 ou 3 phrases courtes — le temps général, puis les 6 températures regroupées (« 12 degrés à Digoin et Paray, 11 à Montceau et Autun, 13 à Chalon et Mâcon »), puis un conseil pratique si besoin (pluie, gel, vent).
 - Canevas de la charte : https://claude.ai/artifact/PNPySHBQ7XZv1Wv7jSh9a8
@@ -29,12 +29,12 @@ Bilan des 9 premières vidéos (15–16 nov. 2026, 509 abonnés) : ~25 400 vues,
 1. **L'alerte info locale est notre meilleur format.** « Accident sur la RCEA à Molinet » (28 s) : 17 065 vues, 217 j'aime, 49 partages — 2/3 de l'audience totale. Ce qui a marché : info chaude (moins de 12 h), qui touche le quotidien (la route), lieu précis, bilan factuel, conseil de prudence, très court. → Format **ALERTE 71** (section 5 bis) dès qu'un événement important le justifie.
 2. **Les vidéos de 25 à 40 s performent le mieux.** Les formats « flash ville » (Paray & Charolles, 36 s, 1 695 vues), « présentation du compte » (31 s, 1 528) et « témoignage » (Cluny, 38 s, 1 394) tiennent bien. → Flashes matin/soir : **viser 45 à 60 s**, 2 sujets forts plutôt que 3 moyens. Alerte : **20 à 35 s**.
 3. **Le local concret et utile** (routes, sécurité, météo qui impacte, sorties près de chez soi) l'emporte sur l'institutionnel (budget du Département : 203 vues). → Toujours chercher l'angle « ce que ça change pour vous », le dire dès la première phrase du sujet.
-5. **Règle des 10 secondes** (mesure Windsor, 9 vidéos) : nos spectateurs regardent en moyenne **~10 s**, quelle que soit la durée de la vidéo (73 s → 12 s ; 28 s → 10 s). Les vidéos qui attaquent directement sur l'info gardent le mieux (RCEA 37 % de la vidéo vue, 7 % de visionnages complets, 354 abonnés gagnés) ; les vidéos « présentation / appel au partage » décrochent en 4 à 6 s. → **L'info la plus forte est dite et affichée dans les 3 premières secondes** : générique raccourci à 1,5 s, puis l'ACCROCHE (champ `accroche`) avant même la présentation de Léa ; le sujet le plus fort est le sujet n°1.
+5. **Règle des 10 secondes** (mesure Windsor, 9 vidéos) : nos spectateurs regardent en moyenne **~10 s**, quelle que soit la durée de la vidéo (73 s → 12 s ; 28 s → 10 s). Les vidéos qui attaquent directement sur l'info gardent le mieux (RCEA 37 % de la vidéo vue, 7 % de visionnages complets, 354 abonnés gagnés) ; les vidéos « présentation / appel au partage » décrochent en 4 à 6 s. → **L'info la plus forte est dite et affichée dans les 3 premières secondes** : générique raccourci à 1,5 s, puis l'ACCROCHE (champ `accroche`) avant même la présentation de Noah ; le sujet le plus fort est le sujet n°1.
 4. **Le partage vient de l'utilité** (prévenir ses proches). → Finir les sujets utiles par « Partagez à ceux qui prennent cette route / qui habitent à… ».
 
 ## 2 ter. À corriger
 
-1. **Presque aucun commentaire** (2 sur 9 vidéos). → Chaque vidéo se termine par UNE question simple et locale, affichée à l'écran (champ `question` de l'épisode) et dite par Léa, et reprise en tête du descriptif ; donner la phrase à épingler en commentaire dans le compte rendu.
+1. **Presque aucun commentaire** (2 sur 9 vidéos). → Chaque vidéo se termine par UNE question simple et locale, affichée à l'écran (champ `question` de l'épisode) et dite par Noah, et reprise en tête du descriptif ; donner la phrase à épingler en commentaire dans le compte rendu.
 2. **Trop de vidéos à la suite** (7 en 2 h le samedi soir) : elles se concurrencent. → Respecter les rendez-vous ; une ALERTE ne part jamais à moins de 90 min d'une autre vidéo LE 71 (sauf danger immédiat).
 3. Sujets institutionnels sans angle concret : à éviter ou à reformuler.
 
@@ -49,7 +49,7 @@ S'applique au Réveil 71 et au 20 heures du 71 (la veille ALERTE 71 garde ses cr
 1. **Tenir compte de tous les éléments** : ce guide en entier (charte sombre, règle des 10 secondes, accroche, question, diction, sources), les statistiques récentes, HISTORIQUE.md et le protocole IA v2.1 de LE 71 (exactitude avant audience).
 2. **Un fil conducteur** : le flash raconte une histoire cohérente, pas une liste de brèves.
    - Choisir le fil du jour : un territoire, un thème (la route, l'hiver, l'emploi, la santé) ou « ce qui change pour vous aujourd'hui ». L'annoncer dans l'accroche ou le sommaire.
-   - Relier les sujets (et la météo) par des transitions de Léa qui ont du sens : « Toujours sur les routes… », « Et puisqu'on parle de Montceau… », « Avant de prendre la voiture, la météo… ».
+   - Relier les sujets (et la météo) par des transitions de Noah qui ont du sens : « Toujours sur les routes… », « Et puisqu'on parle de Montceau… », « Avant de prendre la voiture, la météo… ».
    - **Suivi dans le temps** : quand une info des jours précédents évolue, la reprendre (« On vous en parlait hier… ») grâce à HISTORIQUE.md ; le Réveil 71 peut annoncer ce que le 20 heures suivra.
    - La question finale découle du fil.
    - Jamais de lien forcé ou inexact : si deux sujets n'ont rien en commun, une transition simple et honnête.
@@ -69,7 +69,7 @@ S'applique au Réveil 71 et au 20 heures du 71 (la veille ALERTE 71 garde ses cr
 8. Jour calme : un flash court avec 1 ou 2 vraies infos vaut mieux qu'un remplissage.
 9. Chaque sujet indique sa **source** à l'écran (champ `source`).
 
-## 4. Écriture de la voix de Léa
+## 4. Écriture de la voix de Noah
 
 - Phrases courtes, une idée par phrase. Virgules = respiration, points = pauses.
 - Écrire les heures en toutes lettres pour la synthèse : « 20 heures 30 », « 18 heures ». À l'oral, le flash du soir s'appelle TOUJOURS « le 20 heures du 71 » (jamais « 20h », qui est seulement l'écriture à l'écran). Le moteur convertit aussi automatiquement « 20h » en « 20 heures » dans la voix, par sécurité.
@@ -80,11 +80,11 @@ S'applique au Réveil 71 et au 20 heures du 71 (la veille ALERTE 71 garde ses cr
 - Rythme : transitions courtes (le moteur enchaîne les scènes sans temps mort). Phrases de sujet de 1 à 2 lignes ; pour un agenda (ex. 5 sorties), une phrase par sortie : jour, heure, quoi, où.
 - Première phrase de chaque sujet = ce que ça change pour le spectateur.
 - Finir par la question du champ `question` (« Et vous, … ? »), puis l'appel à s'abonner.
-- **Ouverture = accroche d'abord** : `voix.intro` = l'accroche du jour en UNE phrase factuelle (l'info la plus forte), PUIS la présentation. Ex. : « Grave accident sur la RCEA cette nuit. Salut, je suis Léa, voici le 20 heures du 71. » Le champ `accroche` (4 à 8 mots, affiché en grand dès 1,5 s sous « À LA UNE ») reprend cette info. Jamais d'accroche trompeuse ou sensationnaliste.
+- **Ouverture = accroche d'abord** : `voix.intro` = l'accroche du jour en UNE phrase factuelle (l'info la plus forte), PUIS la présentation. Ex. : « Grave accident sur la RCEA cette nuit. Salut, je suis Noah, voici le 20 heures du 71. » Le champ `accroche` (4 à 8 mots, affiché en grand dès 1,5 s sous « À LA UNE ») reprend cette info. Jamais d'accroche trompeuse ou sensationnaliste.
 - Présentations types (après l'accroche) :
-  - Matin : « Salut, je suis Léa, voici le Réveil 71. »
-  - Soir : « Salut, je suis Léa, voici le 20 heures du 71. »
-  - Météo : « Salut, je suis Léa, voici la météo de la semaine en Saône-et-Loire. »
+  - Matin : « Salut, je suis Noah, voici le Réveil 71. »
+  - Soir : « Salut, je suis Noah, voici le 20 heures du 71. »
+  - Météo : « Salut, je suis Noah, voici la météo de la semaine en Saône-et-Loire. »
 - **Sommaire (champ `voix.sommaire`) : UNE phrase synthétique, sans détail.** « Au sommaire ce soir : [sujet 1], [sujet 2] et [sujet 3]. » (« ce matin » pour le Réveil 71). Chaque sujet en 3 à 5 mots, sans chiffre, sans explication, sans heure : les détails viennent dans chaque sujet. Exemple : « Au sommaire ce soir : David Hallyday à Mâcon, le Marché des Plaisirs Gourmands et l'Élan Chalon face à Saint-Quentin. »
 - Transitions : « On file maintenant à [ville]… », « Autre info, direction [ville]… »
 - Fin : « C'était [le Réveil 71 / le 20 heures du 71]. Abonnez-vous, partagez autour de vous… et [rendez-vous ce soir à 20 heures / à demain matin] ! »
@@ -98,7 +98,7 @@ bash setup.sh
 python3 le71.py episode.json sortie.mp4 --stills apercus/
 ```
 
-Le moteur génère la voix de Léa avec **OmniVoice** (le moteur de VoiceStudio), clonée à partir de `voice/lea_ref.wav` (voix créée par l'éditeur dans VoiceStudio, le 18 nov. 2026 ; texte lu dans `voice/lea_ref.txt`). Si OmniVoice est absent ou plante, le moteur bascule automatiquement sur Piper (voix siwis) et l'écrit dans la console (« ATTENTION : voix de Léa… ») : le signaler dans le compte rendu. `LE71_TTS=piper` force l'ancienne voix. Réglages facultatifs de l'épisode : `lea_speed` (0.85 par défaut, plus grand = plus rapide), `lea_steps` (20, qualité), `prononciation` ({"Nom": "lecture"} si un nom est mal dit ; dictionnaire général `PRONONCIATION` dans le71.py). Le moteur laisse « 71 » en chiffres (écrit en lettres, la voix disait « soixante-dix et onze » ; corrigé le 19 nov. 2026) et détache les noms composés (Paray le Monial). Écrire « 71 », jamais « soixante et onze », dans les champs voix. **Temps de calcul** : sur le serveur (processeur seul), compter ~12 min pour une alerte de 30 s et ~25 min pour un flash de 60 s, soit plus que la limite d'une commande : **lancer le rendu en arrière-plan** dès le début de la préparation et attendre la ligne « OK … s ». Le moteur anime chaque scène, cale l'image sur la voix et produit un MP4 1080×1920, 30 i/s. Les communes sont placées automatiquement à leur position exacte (geo.api.gouv.fr).
+Le moteur génère la voix de Noah avec **OmniVoice** (le moteur de VoiceStudio), clonée à partir de `voice/noah_ref.wav` (enregistrement fourni par l'éditeur ; texte exact lu dans `voice/noah_ref.txt`). Le présentateur et ses fichiers sont définis dans `voice/presentateur.json`. Tant que `noah_ref.wav` n'est pas dans le dépôt, le moteur utilise la voix masculine de secours Piper `fr_FR-tom-medium` et l'écrit dans la console : le signaler dans le compte rendu. Cette voix est un peu plus lente : surveiller la durée annoncée (« OK … s ») et raccourcir le texte si besoin. (L'ancienne voix de Léa, `voice/lea_ref.wav`, n'est plus utilisée.) Si OmniVoice est absent ou plante, le moteur bascule automatiquement sur Piper (voix siwis) et l'écrit dans la console (« ATTENTION : voix de Noah… ») : le signaler dans le compte rendu. `LE71_TTS=piper` force l'ancienne voix. Réglages facultatifs de l'épisode : `lea_speed` (0.85 par défaut, plus grand = plus rapide), `lea_steps` (20, qualité), `prononciation` ({"Nom": "lecture"} si un nom est mal dit ; dictionnaire général `PRONONCIATION` dans le71.py). Le moteur laisse « 71 » en chiffres (écrit en lettres, la voix disait « soixante-dix et onze » ; corrigé le 19 nov. 2026) et détache les noms composés (Paray le Monial). Écrire « 71 », jamais « soixante et onze », dans les champs voix. **Temps de calcul** : sur le serveur (processeur seul), compter ~12 min pour une alerte de 30 s et ~25 min pour un flash de 60 s, soit plus que la limite d'une commande : **lancer le rendu en arrière-plan** dès le début de la préparation et attendre la ligne « OK … s ». Le moteur anime chaque scène, cale l'image sur la voix et produit un MP4 1080×1920, 30 i/s. Les communes sont placées automatiquement à leur position exacte (geo.api.gouv.fr).
 
 ### Fichier épisode — formats `matin`, `soir`, `special`
 
@@ -111,7 +111,7 @@ Le moteur génère la voix de Léa avec **OmniVoice** (le moteur de VoiceStudio)
  "question": "Vous prenez souvent la RCEA ?",
  "ticker": "Le 20h du 71  •  L'essentiel de la journée en Saône-et-Loire  •  Abonnez-vous à LE 71 Flash News  •",
  "voix": {
-  "intro": "Grave accident sur la RCEA cette nuit. Salut, je suis Léa, voici le 20 heures du 71.",
+  "intro": "Grave accident sur la RCEA cette nuit. Salut, je suis Noah, voici le 20 heures du 71.",
   "sommaire": "Au sommaire ce soir : [sujet 1], [sujet 2] et [sujet 3].",
   "fin": "C'était le 20 heures du 71. Abonnez-vous, partagez autour de vous… et rendez-vous demain matin !"
  },
@@ -119,7 +119,7 @@ Le moteur génère la voix de Léa avec **OmniVoice** (le moteur de VoiceStudio)
   {"tag": "CHALON", "band": "MAR. 17 NOV.", "short": "Titre court pour le sommaire",
    "title": "Titre accrocheur (6-9 mots)", "desc": "L'essentiel en une phrase.",
    "place": "Lieu précis, Commune", "commune": "Chalon-sur-Saône", "theme": "economie",
-   "source": "Le JSL", "voix": "Texte lu par Léa pour ce sujet."}
+   "source": "Le JSL", "voix": "Texte lu par Noah pour ce sujet."}
  ]
 }
 ```
