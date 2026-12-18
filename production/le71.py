@@ -1258,7 +1258,7 @@ VOICE = os.environ.get("LE71_VOICE", os.path.join(HERE, "voice", PRES["piper"] +
 import re as _re
 # Prononciation : nom tel qu'écrit -> orthographe lue par la synthèse (à compléter si un nom est mal dit).
 # Un épisode peut ajouter ses propres corrections : "prononciation": {"Nom": "Lecture"}.
-PRONONCIATION = {}
+PRONONCIATION = {"Tournus": "Tournu"}          # on dit « Tournu » (s muet), même si ça s'écrit Tournus
 
 def diction(s):
     """Le présentateur ne lit jamais « 20h » : on écrit les heures en toutes lettres pour la synthèse."""

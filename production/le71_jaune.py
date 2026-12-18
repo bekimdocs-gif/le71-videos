@@ -268,8 +268,9 @@ def draw_lieu(ctx, t, dur, it):
             if r["imp"] not in ("1", "2"): continue
             path_ll(ctx, f, r["pts"], False); ctx.set_source_rgba(0.40, 0.40, 0.42, zv); ctx.set_line_width(4 if r["imp"] == "1" else 2.5); ctx.stroke()
         # commune du sujet
+        fz = 1 - L.prog(t, tB - .8, tB - .1)            # le remplissage s'efface quand on plonge vers le lieu
         for r in g.get("commune", []):
-            path_ll(ctx, f, r); ctx.set_source_rgba(*Y, .30 * zv + .1); ctx.fill_preserve()
+            path_ll(ctx, f, r); ctx.set_source_rgba(*Y, (.30 * zv + .1) * fz); ctx.fill_preserve()
             ctx.set_source_rgba(*Y, 1); ctx.set_line_width(4); ctx.stroke()
         # photo aérienne IGN
         aC = L.eo(L.prog(t, tB, tB + .5))
@@ -296,7 +297,7 @@ def draw_lieu(ctx, t, dur, it):
             rrect(ctx, cxp + 36, cyp - 70, wl, 60, 14, WHITE, nl); T(ctx, nm, cxp + 54, cyp - 28, 36, BG, alpha=nl)
         # repère
         px_, py_ = f(*pt)
-        pin(ctx, px_, py_, 1.1)
+        pin(ctx, px_, py_, 1.1, a=L.prog(t, tA - .05, tA + .1))
         # étiquette du lieu précis + crédit IGN
         if aC > 0:
             lab = it.get("lieu_precis") or " · ".join(s for s in (it.get("route"), it.get("sens")) if s) or g.get("nom", "")
@@ -372,6 +373,7 @@ def sous_titres(ctx, t, dur, voix, x, y, maxw, size=50):
 
 # ---------- scènes ----------
 def fmt_label():
+    if EP.get("label"): return EP["label"]
     return {"matin": "LE RÉVEIL 71", "soir": "LE 20H DU 71", "special": "FLASH SPÉCIAL", "meteo": "LA MÉTÉO DU 71",
             "alerte": "ALERTE 71", "debat": "LE GRAND DÉBAT"}.get(EP.get("format"), "FLASH NEWS")
 
