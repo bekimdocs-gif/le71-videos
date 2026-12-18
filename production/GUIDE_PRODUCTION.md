@@ -159,6 +159,25 @@ Même structure que `soir`, avec 1 seul sujet (2 au maximum), `voix` = {"intro":
 - Garder ces 6 villes (lisibles sur la carte). Valeurs `tmax` des villes = pour le lundi ou moyenne de la semaine (le dire dans la voix).
 - 7 jours, lundi → dimanche. Source : Météo-France (ou prévisions publiées citant Météo-France).
 
+### Nouvelle charte « jaune » (déc. 2026) — EN TEST, activée par `"charte": "jaune"`
+
+Sans ce champ, le moteur garde la charte sombre de novembre. Ne pas l'activer sur les rendez-vous programmés tant que l'éditeur ne l'a pas validée.
+
+- Style média social : fond noir, un seul accent jaune (#FFD60A), rouge réservé aux alertes ; titres Anton, textes Inter ; logo = tuile jaune « 71 » penchée + FLASH NEWS ; barres de progression façon story ; sous-titres mot à mot (le mot prononcé est surligné). Code : `le71_jaune.py` ; données géographiques : `le71_geo.py`.
+- **Séquence de chaque sujet** : carte 3D du 71 (vraies frontières) et repère → zoom sur la commune (contours réels, communes voisines, routes IGN) → **photo aérienne IGN du lieu exact** (BD ORTHO, crédit à l'écran) → **photo de la commune animée** (image officielle Wikidata / Wikimedia Commons, licence libre seulement, auteur et licence à l'écran). Une photo de terrain (`photo`) remplace la photo de la commune.
+- Champs facultatifs d'un sujet :
+  - `"route": "A6"` (ou `"N79"`, `"D906"`…) : tracé réel de la route en jaune (IGN BD TOPO) ; le repère se place sur la route, au plus près du centre de la commune.
+  - `"sens": "sens Lyon → Paris"` : affiché sur la photo aérienne avec la route.
+  - `"adresse": "Rue des Chavannes"` : lieu précis géocodé par l'IGN dans la commune (la console affiche le résultat : À VÉRIFIER sur l'aperçu) ; ou `"point": [lon, lat]` pour un point exact.
+  - `"lieu_precis": "Lavoir des Chavannes"` : étiquette sur la photo aérienne.
+  - `"photo_lieu": false` (pas de photo de commune) ou `"photo_lieu": "File:Nom du fichier.jpg"` (photo Commons choisie, licence vérifiée par le moteur).
+  - `"surligne": ["l’a6"]` : mots du titre sur fond jaune (aussi au niveau de l'épisode pour l'accroche et la couverture ; `surligne_question` pour l'écran de fin).
+  - `"largeur_vue_m": 2400` : largeur de la photo aérienne (mètres).
+- Épisode : `"sous_titres": false` coupe les sous-titres ; `"partage"` remplace « Partagez autour de vous » sur l'écran de fin ; `fin_ecran` reste valable.
+- Couverture : photo de terrain, sinon photo aérienne pour un sujet de route, sinon photo de la commune ; coin bas-gauche toujours vide.
+- Prudence : la photo de la commune illustre le lieu, jamais l'événement (pas de photo d'accident ou de victime). Pour un fait divers sensible, mettre `"photo_lieu": false`.
+- Les téléchargements sont mis en cache dans `~/.cache/le71_geo` ; si un service ne répond pas, la séquence continue sans l'élément manquant (message dans la console).
+
 ## 5 bis. ALERTE 71 — quand la déclencher
 
 Uniquement pour un événement **important, récent (moins de 6 h), vérifié par au moins une source fiable datée**, qui concerne directement les habitants du 71 : accident grave ou fermeture d'un grand axe (RCEA/N79/N70, A6, A39, N80…), incendie important, intempéries avec vigilance orange/rouge Météo-France, coupure majeure (eau, électricité, transports), alerte des autorités (préfecture, gendarmerie). Jamais : rumeur, info non confirmée, détail sordide, nom de victime ou de suspect. En cas de doute : pas d'alerte, le sujet peut entrer dans le prochain flash.

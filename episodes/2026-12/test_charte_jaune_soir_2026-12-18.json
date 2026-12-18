@@ -1,0 +1,27 @@
+{
+ "format": "soir",
+ "charte": "jaune",
+ "date_label": "Ven. 18 déc.",
+ "accroche": "Carambolage sur l’A6 près de Tournus",
+ "surligne": ["l’a6"],
+ "question": "Vous étiez sur l’A6 cet après-midi ?",
+ "fin_ecran": "Rendez-vous dimanche soir pour la météo",
+ "partage": "Partagez à ceux qui prennent l’A6 ce week-end",
+ "voix": {
+  "intro": "Carambolage sur l'A6 près de Tournus. Salut, je suis Léa, voici le 20 heures du 71.",
+  "sommaire": "Au sommaire ce soir : le carambolage de l'A6, et le lavoir des Chavannes fermé à Montceau.",
+  "fin": "Vous étiez sur l'A6 cet après-midi ? Dites-le en commentaire. C'était le 20 heures du 71. Abonnez-vous, partagez autour de vous, et rendez-vous dimanche soir pour la météo !"
+ },
+ "items": [
+  {"tag": "A6", "band": "Ven. 18 déc. · vers 15h", "short": "Carambolage sur l’A6",
+   "title": "6 voitures se percutent sur l’A6", "surligne": ["l’a6"],
+   "commune": "Le Villars", "label_carte": "Le Villars", "route": "A6", "sens": "sens Lyon → Paris",
+   "theme": "secours", "source": "ICI Bourgogne, d’après les pompiers",
+   "voix": "Direction l'A6, au Villars, juste au sud de Tournus. Un peu avant 15 heures, six voitures se sont percutées dans le sens Lyon Paris. Sept personnes sont légèrement blessées, quatre ont été transportées à l'hôpital de Chalon. Une trentaine de pompiers sont intervenus, et un bouchon s'est formé."},
+  {"tag": "MONTCEAU", "band": "Arrêté de la Ville", "short": "Le lavoir des Chavannes fermé",
+   "title": "Le lavoir des Chavannes fermé au public", "surligne": ["fermé"],
+   "commune": "Montceau-les-Mines", "label_carte": "Montceau", "adresse": "Rue des Chavannes", "lieu_precis": "Lavoir des Chavannes",
+   "theme": "batiment", "source": "Montceau News, communiqué de la Ville",
+   "voix": "Direction Montceau-les-Mines. Par arrêté, la Ville ferme le lavoir des Chavannes et ses bâtiments annexes. En cause : des bâtiments dégradés, du vandalisme et des intrusions. La Ville rappelle aussi l'incendie de la nuit du 12 au 13 octobre."}
+ ]
+}

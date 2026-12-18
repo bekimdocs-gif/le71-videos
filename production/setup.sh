@@ -9,6 +9,9 @@ for f in BlackItalic ExtraBoldItalic BoldItalic; do
   [ -f ~/.fonts/BarlowCondensed-$f.ttf ] || curl -sSfL -o ~/.fonts/BarlowCondensed-$f.ttf \
     https://raw.githubusercontent.com/google/fonts/main/ofl/barlowcondensed/BarlowCondensed-$f.ttf
 done
+# charte « jaune » (déc. 2026) : titres en Anton
+[ -f ~/.fonts/Anton-Regular.ttf ] || curl -sSfL -o ~/.fonts/Anton-Regular.ttf \
+  https://raw.githubusercontent.com/google/fonts/main/ofl/anton/Anton-Regular.ttf || true
 if ! fc-list | grep -qi "Inter"; then
   for f in Inter-Bold Inter-Medium; do
     curl -sSfL -o ~/.fonts/$f.ttf "https://raw.githubusercontent.com/google/fonts/main/ofl/inter/Inter%5Bopsz,wght%5D.ttf" && break

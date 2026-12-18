@@ -1329,10 +1329,18 @@ def tts(textv, out):
 # ---------- pipeline ----------
 COVER_DUR = .3   # durée de la couverture en tête de vidéo (TikTok prend la 1re image comme couverture)
 
+def _jaune():
+    """charte « jaune » (déc. 2026) : activée par "charte": "jaune" dans l'épisode (voir le71_jaune.py)"""
+    if EP.get("charte") != "jaune": return None
+    sys.path.insert(0, HERE)
+    import le71_jaune
+    return le71_jaune
+
 def plan():
-    sc = _plan()
+    J = _jaune()
+    sc = J.plan(sys.modules[__name__], EP) if J else _plan()
     if EP.get("couverture", True) is not False:
-        sc.insert(0, ("couverture", scene_couverture, None, COVER_DUR))
+        sc.insert(0, ("couverture", J.cover(sys.modules[__name__], EP) if J else scene_couverture, None, COVER_DUR))
     return sc
 
 def _plan():
@@ -1378,9 +1386,11 @@ def main():
     for it in EP.get("items", []): it.setdefault("lonlat", locate(it["commune"]))
     if EP.get("meteo"):
         for v in EP["meteo"]["villes"]: v.setdefault("lonlat", locate(v["nom"]))
+    if _jaune(): _jaune().prepare(sys.modules[__name__], EP)   # contours, routes, photo aérienne IGN, photo de la commune
     json.dump(EP, open(a.episode, "w"), ensure_ascii=False, indent=1)
     if a.cover:
-        surf = cairo.ImageSurface(cairo.FORMAT_RGB24, W, H); scene_couverture(cairo.Context(surf)); surf.write_to_png(a.cover)
+        surf = cairo.ImageSurface(cairo.FORMAT_RGB24, W, H)
+        (_jaune().cover(sys.modules[__name__], EP) if _jaune() else scene_couverture)(cairo.Context(surf)); surf.write_to_png(a.cover)
         if a.out == "-": print("OK", a.cover); return
     work = tempfile.mkdtemp(prefix="le71_")
     sc = plan(); durs = {}; audio = []; sr = None
