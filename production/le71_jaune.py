@@ -414,7 +414,7 @@ def scene_intro(ctx, t, dur):
         yy = 540 + size * .9
         for i, ln in enumerate(lines):
             lp = L.eo(L.prog(t, 1.55 + i * .1, 1.9 + i * .1))
-            highlight_words(ctx, [ln], 60 + 50 * (1 - lp), yy, size, size, WHITE, EP.get("surligne"), lp); yy += size * 1.02
+            highlight_words(ctx, [ln], 60 + 50 * (1 - lp), yy, size, size, WHITE, EP.get("surligne"), lp); yy += size * 1.2
         sous_titres(ctx, t, dur, EP["voix"]["intro"], 60, min(yy + 80, 1460), L.SAFE_R - 80)
     entree(ctx, t, dur)
 
@@ -473,10 +473,10 @@ def scene_item(ctx, t, dur, it, idx, total, key):
         size -= 6; lines = wrapj(ctx, it["title"].upper(), size, TW)
     tp = L.eo(L.prog(t, .25, .7))
     yy = CY0 + CH + 70 + size * .86
-    yy = highlight_words(ctx, lines, 60, yy + 30 * (1 - tp), size, size * 1.04, WHITE, it.get("surligne"), tp)
+    yy = highlight_words(ctx, lines, 60, yy + 30 * (1 - tp), size, size * 1.2, WHITE, it.get("surligne"), tp)
     band = it.get("band", "")
     info = " · ".join(s for s in (band.upper(), ) if s)
-    yy += -size * 1.04 + 64
+    yy += -size * 1.2 + 64
     if info: T(ctx, info, 62, yy, 28, Y, alpha=L.prog(t, .5, .9)); yy += 46
     if it.get("source"):
         T(ctx, "Source : " + it["source"], 62, yy, 24, GREY2, alpha=L.prog(t, .6, 1.0)); yy += 30
@@ -552,7 +552,7 @@ def scene_fin(ctx, t, dur):
         size = 120; lines = wrapj(ctx, EP["question"].upper(), size, L.SAFE_R - 80)
         while len(lines) > 4 and size > 80: size -= 8; lines = wrapj(ctx, EP["question"].upper(), size, L.SAFE_R - 80)
         yy = 290 + size * .9
-        yy = highlight_words(ctx, lines, 60 - 40 * (1 - q), yy, size, size * 1.04, WHITE, EP.get("surligne_question"), q)
+        yy = highlight_words(ctx, lines, 60 - 40 * (1 - q), yy, size, size * 1.2, WHITE, EP.get("surligne_question"), q)
         T(ctx, "Répondez en commentaire", 62, yy + 20, 36, GREY, alpha=L.prog(t, .4, .8))
     b = L.eo(L.prog(t, .6, 1.0)); by = 1000 + 40 * (1 - b)
     tuile(ctx, 140, by + 80, 170, b)
@@ -612,11 +612,11 @@ def scene_couverture(ctx, t=0, dur=0):
     best = None
     for size in range(200, 92, -6):
         ls = wrapj(ctx, titre.upper(), size, 980)
-        if len(ls) <= 3 and all(width(ctx, l, size) <= 980 for l in ls) and (len(ls) - 1) * size * 1.04 + size * .9 <= bot - top:
+        if len(ls) <= 3 and all(width(ctx, l, size) <= 980 for l in ls) and (len(ls) - 1) * size * 1.2 + size * .9 <= bot - top:
             best = (size, ls); break
     size, ls = best or (92, wrapj(ctx, titre.upper(), 92, 980)[:3])
     yy = top + size * .9
-    highlight_words(ctx, ls, 50, yy, size, size * 1.04, WHITE, cv.get("surligne") or EP.get("surligne"))
+    highlight_words(ctx, ls, 50, yy, size, size * 1.2, WHITE, cv.get("surligne") or EP.get("surligne"))
     # bande du bas : à droite le lieu et la date, à gauche RIEN
     L.rect(ctx, 0, 1500, L.W, 420, BG)
     if lieu:
