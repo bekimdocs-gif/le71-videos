@@ -90,7 +90,7 @@ S'applique au Réveil 71 et au 20 heures du 71 (la veille ALERTE 71 garde ses cr
 
 ## 5. Le moteur vidéo
 
-Fichiers (Dropbox `/LE 71/production/`) : `le71.py`, `d71.json` (contour exact du 71), `setup.sh`, ce guide.
+Fichiers (dépôt GitHub `production/`, copie dans Dropbox `/LE 71/production/`) : `le71.py` (moteur principal), `le71_jaune.py` (charte jaune, seule DA), `le71_geo.py` (contours, routes et photos IGN), `d71.json` (contour exact du 71), `setup.sh`, `voice/` (voix de Noah), ce guide.
 
 ```
 bash setup.sh
