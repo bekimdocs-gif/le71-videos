@@ -56,6 +56,46 @@ S'applique au Réveil 71 et au 20 heures du 71 (la veille ALERTE 71 garde ses cr
 4. **Limites non négociables** : faire réagir n'est jamais faire du sensationnalisme. Pas d'accroche trompeuse, d'exagération, de détail sordide, de nom de personne privée, de rumeur, ni de sujet choisi pour indigner sans intérêt local. Neutralité politique. Une info vérifiée moins « réactive » passe toujours avant une info douteuse.
 5. **Traçabilité** : HISTORIQUE.md note le fil conducteur de chaque flash ; le compte rendu à l'éditeur indique le fil choisi et pourquoi chaque sujet a été retenu.
 
+## 2 sexies. Classement des sujets — bilan d'un mois (84 vidéos, 15/11 → 18/12/2026, Metricool)
+
+Méthode : chaque vidéo est classée selon son **sujet n°1** (celui de l'accroche et de la couverture), puis on compare la **vue médiane** (vue d'une vidéo typique) et les partages moyens. Limites : petits échantillons pour certains thèmes, audience qui a grandi pendant la période (509 → 3 905 abonnés), actualité plus ou moins forte selon les semaines. À revoir chaque mois.
+
+| Rang | Thème du sujet n°1 | Vidéos | Vue médiane | Partages moy. |
+|---|---|---|---|---|
+| 1 | Appels à témoins (disparition inquiétante, source officielle) | 2 | 47 700 | 587 |
+| 2 | ALERTE route immédiate (accident, route coupée) | 6 | 16 700 | 92 |
+| 3 | Sécurité, cambriolages, délinquance locale | 8 | 6 400 | 81 |
+| 4 | Justice locale (condamnation) | 1 | 6 100 | 47 |
+| 5 | Faits divers et drames traités dans un flash | 11 | 4 100 | 41 |
+| 6 | Insolite / étonnant local (pierre radioactive, loup, mégot à 135 €) | 5 | 4 000 | 80 |
+| 7 | Santé et services publics utiles (masque à l'hôpital) | 4 | 3 500 | 20 |
+| 8 | Incendies | 5 | 3 100 | 7 |
+| 9 | Météo / vigilance | 11 | 3 100 | 18 |
+| 10 | Économie / emploi | 4 | 2 400 | 5 |
+| 11 | Ce qui change au quotidien (prix, collectes, services, TER) | 7 | 2 000 | 8 |
+| 12 | Engagement (meilleure ville, présentation) | 3 | 1 700 | 5 (mais 11 commentaires) |
+| 13 | National hors 71 | 1 | 1 000 | 2 |
+| 14 | Politique locale / institutionnel | 3 | 1 000 | 2 |
+| 15 | Patrimoine / découverte de ville | 1 | 950 | 0 |
+| 16 | Agenda, événements, culture, sport | 5 | 850 | 1 |
+
+### Règles qui en découlent (à appliquer dès maintenant)
+
+**A. Sujets prioritaires (sujet n°1 du flash, ou ALERTE 71)** : appels à témoins officiels (gendarmerie, police, parquet, y compris départements voisins si la personne peut être dans le 71) ; accidents et routes coupées ; sécurité et cambriolages, avec suivi (« On vous en parlait hier… ») ; faits divers marquants ; justice locale.
+- **Une info route ou un accident confirmé part en ALERTE 71 dans l'heure** (dans le respect de la section 5 bis), pas dans le 20 heures plusieurs heures après. Contre-exemple : le carambolage de l'A6 du 18/12, placé dans le 20 heures, a fait 385 vues, contre 16 700 pour une alerte route typique.
+
+**B. Bons sujets n°2, ou sujet n°1 les jours calmes, avec un angle « ce que ça change pour vous »** : insolite ou étonnant local, santé et services publics qui changent quelque chose (obligation, fermeture, amende), incendies, météo quand elle a un impact (gel, verglas, vent, vigilance), surtout dans le Réveil 71.
+
+**C. Seulement en sujet court n°2 ou n°3, jamais en ouverture** : économie (sauf emplois concrets, ex. Atlantic, 300 emplois : 5 400 vues), changements du quotidien (collectes, tarifs, horaires). Les dire en une ou deux phrases.
+
+**D. À éviter, ou seulement en une ligne en fin de flash** : institutionnel et politique locale sans conséquence concrète, agenda, culture, sport, patrimoine, fêtes, actualité nationale, sujets « doux » (fermeture de la SPA de Chagny : 336 vues). Un événement n'est retenu que s'il est exceptionnel, ou si c'est une info pratique (route fermée, stationnement).
+
+**E. Formats d'engagement** (la meilleure ville, le grand débat, le duel) : peu de vues, mais ce sont eux qui font commenter (la meilleure ville : 30 commentaires, contre 3 en moyenne). Les garder pour le week-end ou les jours calmes, sans jamais remplacer une vraie info. Duel présidentiel et grand débat : pas encore mesurés.
+
+**F. Jour d'actualité faible** : préférer un flash court avec un seul sujet de rang A ou B plutôt que trois sujets de rang C ou D. Chercher activement dans les sources les sujets A et B (faits divers, sécurité, insolite) avant de se rabattre sur l'agenda ou l'institutionnel. Encourager les infos envoyées par les abonnés en message privé (vérifiées avant publication) : c'est la piste la plus prometteuse pour ne plus dépendre de l'actualité des journaux.
+
+**G. Rendez-vous** : le Réveil 71 et le 20 heures ont progressé depuis le début (20 heures : vue médiane de 3 800 la semaine du 16/11, 6 100 la semaine du 23/11 et environ 4 000 début décembre ; Réveil : de 2 400 à 3 400 la semaine du 07/12). On les garde. Le Réveil ouvre sur le fait marquant de la nuit ou sur l'info pratique du jour (gel, route, changement), jamais sur l'agenda. La semaine du 14/12 a été faible (actualité creuse, sujets de rang C et D) : à surveiller avec la nouvelle DA.
+
 ## 3. Règles éditoriales (non négociables)
 
 1. **2 sujets, 3 maximum** par flash, annoncés dans un sommaire au début.
