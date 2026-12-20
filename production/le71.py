@@ -9,7 +9,8 @@ LIGHT = (0.97, 0.97, 0.97)
 PINK = (0.992, 0.922, 0.925)
 PINK2 = (0.965, 0.835, 0.851)
 PINK3 = (0.949, 0.757, 0.78)
-# charte « sombre » (nov. 2026) : fond nuit, titres blancs, rouge pour les bandeaux
+# charte « sombre » (nov. 2026) : SUPPRIMÉE le 20/12/2026, ne plus l'utiliser. Ses fonctions de base
+# (texte, carte, voix…) restent ici car le71_jaune.py s'en sert ; tout rendu passe par la charte jaune.
 BG = (0.047, 0.055, 0.078)
 BG2 = (0.102, 0.114, 0.153)
 MUTE = (0.74, 0.76, 0.82)
@@ -1343,8 +1344,13 @@ def tts(textv, out):
 COVER_DUR = .3   # durée de la couverture en tête de vidéo (TikTok prend la 1re image comme couverture)
 
 def _jaune():
-    """charte « jaune » (déc. 2026) : activée par "charte": "jaune" dans l'épisode (voir le71_jaune.py)"""
-    if EP.get("charte") != "jaune": return None
+    """charte « jaune » (déc. 2026) : SEULE charte de LE 71, appliquée à toutes les vidéos (voir le71_jaune.py).
+    L'ancienne charte sombre de novembre est supprimée (décision de l'éditeur du 20/12/2026) :
+    le champ "charte" de l'épisode est ignoré, et un format que la charte jaune ne sait pas rendre arrête le rendu."""
+    if EP.get("charte") not in (None, "jaune"):
+        print(f"ATTENTION : \"charte\": \"{EP.get('charte')}\" ignoré, la charte jaune est la seule charte de LE 71", file=sys.stderr)
+    if EP.get("format") == "debat":
+        sys.exit("ERREUR : le format « debat » n'existe pas encore en charte jaune ; aucun rendu dans l'ancienne charte")
     sys.path.insert(0, HERE)
     import le71_jaune
     return le71_jaune

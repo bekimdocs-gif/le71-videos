@@ -6,9 +6,8 @@ Bible de la rédaction et de la production. Toute session (manuelle ou programm�
 
 - **Média** : LE 71 Flash News — actualité locale de la Saône-et-Loire, vidéos verticales 9:16 pour TikTok (@flashnews71000).
 - **Présentateur** : **Noah**, journaliste en Saône-et-Loire (depuis le 19 déc. 2026, à la place de Léa ; décision de l'éditeur du 18/12). Voix posée, professionnelle, bien articulée. Sympathique et proche, jamais familier. Il vouvoie (« vous »). Ne plus jamais écrire « Léa » dans une voix (le moteur remplace de toute façon « Léa » par « Noah »).
-- **Charte (depuis le 17 nov. 2026) : mise en page « sombre »**, mélange des deux premières présentations. Fond sombre sur toute la vidéo (les boutons TikTok — j'aime, commentaires, partages — restent lisibles) ; transitions « breaking news » (volet rouge en biais avec le logo LE 71) entre chaque partie ; carte du 71 en 3D, grande, sur chaque sujet (repère sur la commune ~3 s, puis l'illustration) et au sommaire ; titres en blanc, rouge réservé aux bandeaux et mots forts ; aucun texte dans la colonne de droite (x > 920, y 850→1560) ni sous y 1565 (légende TikTok) ; météo, écran de fin et couverture en sombre. Titres Barlow Condensed italique, textes Inter. Le générique « LE 71 · FLASH NEWS · SAÔNE-ET-LOIRE » ouvre TOUJOURS la vidéo, identique d'une vidéo à l'autre. L'ancienne charte rouge sur fond blanc n'est plus utilisée.
+- **Charte : UNIQUEMENT la DA jaune (depuis le 18-19 déc. 2026, nouveau logo compris).** C'est la seule charte de LE 71, pour tous les formats (Réveil, 20 heures, ALERTE 71, météo, flashs spéciaux…). Détail en section 5 « Charte jaune ». L'ancienne charte sombre de novembre et la charte rouge sur fond blanc sont supprimées : le moteur rend toujours en jaune, même sans champ `"charte"`. Le générique d'ouverture reste identique d'une vidéo à l'autre. Aucun texte dans la colonne de droite (x > 920, y 850→1560) ni sous y 1565 (légende TikTok).
 - **Météo du jour dans le Réveil 71** (à inclure chaque matin, depuis le 18 nov. 2026) : ajouter à l'épisode `"meteo": {"titre1": "LA MÉTÉO", "titre2": "DU JOUR", "periode": "…", "source": "…", "villes": [...]}` et `voix.meteo` ; la page s'insère après le sommaire. `sommaire_items` (liste de {tag, short}) permet d'afficher la météo dans le sommaire. **Villes demandées par l'éditeur, toujours ces 6, dans cet ordre** : `{"nom": "Digoin"}`, `{"nom": "Paray-le-Monial", "label": "Paray"}`, `{"nom": "Montceau-les-Mines", "label": "Montceau"}`, `{"nom": "Autun"}`, `{"nom": "Chalon-sur-Saône", "label": "Chalon"}`, `{"nom": "Mâcon"}` — chacune avec `ciel` et `tmax` du jour, valeurs relevées ville par ville (aucune valeur estimée ou recopiée d'une ville voisine). Le moteur écarte automatiquement les étiquettes trop proches (Digoin/Paray, Autun/Montceau) avec un trait de rappel ; un réglage manuel reste possible avec `"decal": [dx, dy]`. `voix.meteo` : 2 ou 3 phrases courtes — le temps général, puis les 6 températures regroupées (« 12 degrés à Digoin et Paray, 11 à Montceau et Autun, 13 à Chalon et Mâcon »), puis un conseil pratique si besoin (pluie, gel, vent).
-- Canevas de la charte : https://claude.ai/artifact/PNPySHBQ7XZv1Wv7jSh9a8
 
 ## 2. Les rendez-vous
 
@@ -46,7 +45,7 @@ Avant d'écrire : relever dans Metricool (marque LE 71, réseau tiktok, connecte
 
 S'applique au Réveil 71 et au 20 heures du 71 (la veille ALERTE 71 garde ses critères stricts de la section 5 bis). Prioritaire pour le choix et l'écriture des sujets.
 
-1. **Tenir compte de tous les éléments** : ce guide en entier (charte sombre, règle des 10 secondes, accroche, question, diction, sources), les statistiques récentes, HISTORIQUE.md et le protocole IA v2.1 de LE 71 (exactitude avant audience).
+1. **Tenir compte de tous les éléments** : ce guide en entier (charte jaune, règle des 10 secondes, accroche, question, diction, sources), les statistiques récentes, HISTORIQUE.md et le protocole IA v2.1 de LE 71 (exactitude avant audience).
 2. **Un fil conducteur** : le flash raconte une histoire cohérente, pas une liste de brèves.
    - Choisir le fil du jour : un territoire, un thème (la route, l'hiver, l'emploi, la santé) ou « ce qui change pour vous aujourd'hui ». L'annoncer dans l'accroche ou le sommaire.
    - Relier les sujets (et la météo) par des transitions de Noah qui ont du sens : « Toujours sur les routes… », « Et puisqu'on parle de Montceau… », « Avant de prendre la voiture, la météo… ».
@@ -159,9 +158,9 @@ Même structure que `soir`, avec 1 seul sujet (2 au maximum), `voix` = {"intro":
 - Garder ces 6 villes (lisibles sur la carte). Valeurs `tmax` des villes = pour le lundi ou moyenne de la semaine (le dire dans la voix).
 - 7 jours, lundi → dimanche. Source : Météo-France (ou prévisions publiées citant Météo-France).
 
-### Nouvelle charte « jaune » (déc. 2026) — EN TEST, activée par `"charte": "jaune"`
+### Charte jaune (déc. 2026) — SEULE charte de LE 71
 
-Sans ce champ, le moteur garde la charte sombre de novembre. Ne pas l'activer sur les rendez-vous programmés tant que l'éditeur ne l'a pas validée.
+Validée par l'éditeur (19-20 déc. 2026) : toutes les vidéos, programmées ou non, sont en charte jaune. Le moteur l'applique toujours (le champ `"charte"` n'est plus nécessaire ; une autre valeur est ignorée). Le format `debat` n'existe pas encore en jaune : le moteur refuse de le rendre plutôt que de revenir à l'ancienne charte.
 
 - Style média social : fond noir, un seul accent jaune (#FFD60A), rouge réservé aux alertes ; titres Anton, textes Inter ; logo = tuile jaune « 71 » penchée + FLASH NEWS ; barres de progression façon story ; sous-titres mot à mot (le mot prononcé est surligné). Code : `le71_jaune.py` ; données géographiques : `le71_geo.py`.
 - **Séquence de chaque sujet** : carte 3D du 71 (vraies frontières) et repère → zoom sur la commune (contours réels, communes voisines, routes IGN) → **photo aérienne IGN du lieu exact** (BD ORTHO, crédit à l'écran) → **photo de la commune animée** (image officielle Wikidata / Wikimedia Commons, licence libre seulement, auteur et licence à l'écran). Une photo de terrain (`photo`) remplace la photo de la commune.
@@ -186,6 +185,7 @@ Uniquement pour un événement **important, récent (moins de 6 h), vérifié pa
 
 ## 6. Contrôle qualité avant publication
 
+0. Vérifier que les aperçus ET la couverture sont en charte jaune (tuile jaune « 71 », titres Anton). Sinon : ne pas publier, refaire.
 1. Rendre avec `--stills` et REGARDER chaque aperçu : textes qui débordent, titres trop longs (> 3 lignes), étiquettes de carte qui se chevauchent, commune mal placée.
 2. Vérifier la durée (sortie « OK … s »).
 3. Relire la voix : noms propres, chiffres, dates.
