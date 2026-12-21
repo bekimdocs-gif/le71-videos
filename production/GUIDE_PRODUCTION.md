@@ -107,6 +107,11 @@ Méthode : chaque vidéo est classée selon son **sujet n°1** (celui de l'accro
 7. **Neutralité** politique : faits, pas d'opinion.
 8. Jour calme : un flash court avec 1 ou 2 vraies infos vaut mieux qu'un remplissage.
 9. Chaque sujet indique sa **source** à l'écran (champ `source`).
+10. **En cas de doute, demander à l'éditeur AVANT de finir la vidéo** (demande de Bekim, 21/12/2026) : adresse ou lieu exact, route, sens de circulation, nom, chiffre, date, image ou droits sur une image.
+    - Poser une question courte et précise, avec ce qu'on sait déjà et ce qui manque (« Le JSL parle du lavoir sans donner l'adresse : c'est bien rue des Chavannes ? », « Avez-vous une photo du lieu ? »). Regrouper toutes les questions en un seul message.
+    - **Séance avec Bekim dans la conversation** : attendre sa réponse avant le rendu final.
+    - **Séance programmée** : envoyer la question par notification push dès que le doute apparaît, puis continuer la préparation. Si la réponse arrive avant la programmation, l'intégrer. Sinon, publier à l'heure SANS l'élément douteux (centre de la commune au lieu d'une adresse, carte au lieu d'une image) ; si le doute porte sur le fait lui-même, retirer le sujet. Le dire dans le compte rendu.
+    - Une réponse de Bekim précise un lieu ou fournit une image ; un fait sensible (bilan, cause, identité) doit toujours venir d'une source publiée.
 
 ## 4. Écriture de la voix de Noah
 
@@ -236,7 +241,7 @@ Validée par l'éditeur (19-20 déc. 2026) : toutes les vidéos, programmées ou
 
 ## 5 bis. ALERTE 71 — quand la déclencher
 
-Uniquement pour un événement **important, récent (moins de 6 h), vérifié par au moins une source fiable datée**, qui concerne directement les habitants du 71 : accident grave ou fermeture d'un grand axe (RCEA/N79/N70, A6, A39, N80…), incendie important, intempéries avec vigilance orange/rouge Météo-France, coupure majeure (eau, électricité, transports), alerte des autorités (préfecture, gendarmerie). Jamais : rumeur, info non confirmée, détail sordide, nom de victime ou de suspect. En cas de doute : pas d'alerte, le sujet peut entrer dans le prochain flash.
+Uniquement pour un événement **important, récent (moins de 6 h), vérifié par au moins une source fiable datée**, qui concerne directement les habitants du 71 : accident grave ou fermeture d'un grand axe (RCEA/N79/N70, A6, A39, N80…), incendie important, intempéries avec vigilance orange/rouge Météo-France, coupure majeure (eau, électricité, transports), alerte des autorités (préfecture, gendarmerie). Jamais : rumeur, info non confirmée, détail sordide, nom de victime ou de suspect. En cas de doute : pas d'alerte, le sujet peut entrer dans le prochain flash. Si le doute ne porte que sur un détail (adresse, image), appliquer la règle 10 de la section 3 : question à l'éditeur, et alerte sans ce détail s'il ne répond pas.
 
 **Plafond : 2 ALERTE 71 au maximum par jour** (jour calendaire, heure de Paris ; décision de l'éditeur du 22 nov. 2026). Si 2 alertes ont déjà été publiées ou programmées dans la journée, on n'en produit pas de troisième : le sujet va dans le prochain flash, et si c'est un danger immédiat pour la population, on prévient l'éditeur par notification sans publier.
 
