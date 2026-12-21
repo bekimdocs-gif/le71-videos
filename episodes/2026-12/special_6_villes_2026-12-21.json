@@ -6,13 +6,16 @@
  "question": "Quelle ville du 71 voulez-vous découvrir ensuite ?",
  "fin_ecran": "Proposez votre commune",
  "villes_intro": true,
+ "prononciation": {
+  "45 000 habitants": "quarante-cinq mille habitants"
+ },
  "couverture": {
   "titre": "La plus grande ville du 71 n’est pas Mâcon",
   "lieu": "Saône-et-Loire",
   "carte": "departement"
  },
  "voix": {
-  "intro": "La plus grande ville de Saône-et-Loire, ce n’est pas Mâcon. Salut, je suis Noah, voici le 71 en six villes.",
+  "intro": "La plus grande ville de Saône-et-Loire, ce n’est pas Mâcon. Salut, je suis Noah, on fait le tour du 71 en six étapes.",
   "fin": "Quelle ville voulez-vous découvrir ensuite ? Dites-le en commentaire, et abonnez-vous."
  },
  "items": [
