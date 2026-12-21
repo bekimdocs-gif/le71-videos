@@ -600,7 +600,7 @@ def scene_couverture(ctx, t=0, dur=0):
     vy, vh = 240, 760
     perso = cv.get("photo") or it.get("photo")
     if sat_actif() and not (perso and os.path.exists(perso)):
-        sat_couverture(ctx, it if it.get("_sat") else None, vy, vh)
+        sat_couverture(ctx, it if it.get("_sat") and cv.get("carte") != "departement" else None, vy, vh)
     elif photo:
         cover_img(ctx, photo, 0, vy, L.W, vh)
     else:
@@ -832,6 +832,13 @@ def sat_intro(ctx, t, dur):
     v = _dep(168 + 47 * (1 - L.eo(L.prog(t, 0, 2.2))) + 3 * (1 - t / dur)); sat_ground(ctx, v, .62, _tiles())
     relief(ctx, sat_xy(v), [dep_lonlat()[::3]], 1, 26 * L.eo(L.prog(t, -.4, .5)), .9)
     a = 1 - L.prog(t, dur - .25, dur - .03)
+    if EP.get("villes_intro"):                               # toutes les communes de l'épisode pointées dès l'accroche
+        f = sat_xy(v)
+        P = [(*f(*it["_sat"]["communes"][0]["centre"]), it.get("label_carte", it["commune"]), L.prog(t, .5 + k * .15, .8 + k * .15) * a) for k, it in enumerate(EP["items"])]
+        for x, y, n, p in P:
+            if p > 0: pin(ctx, x, y - 26 - 70 * (1 - L.eback(p)), .8, p)
+        for x, y, n, p in P:                                 # étiquette au-dessus du repère si une autre commune est juste dessous
+            haut = any(0 < y2 - y < 100 and abs(x2 - x) < 150 for x2, y2, *_ in P); etiquette(ctx, n, x, y - 26 - 104 if haut else y - 18, p, 25)
     ctx.push_group()
     tuile(ctx, 130, 200, 140); T(ctx, "FLASH NEWS", 226, 196, 62, WHITE, ANTON)
     T(ctx, (fmt_label() + " · " + EP.get("date_label", "")).upper(), 228, 242, 28, Y)
@@ -997,7 +1004,7 @@ def sat_prepare(ep):
             mini = w; todo = [(k, vue[0], vue[1] - .42 * k / _KM) for k in (90, 46, 24, 12) if k * 1.0 >= w * .97]
             if precis:
                 w2 = float(it.get("largeur_vue_m", 2600)) / 1000; s["vue2"] = (pt[0], pt[1], w2, 450)
-                todo += [(k, pt[0], pt[1] - .42 * k / _KM) for k in (12, 6, 3) if k >= w2 * .97 and k < w * 1.9]
+                todo += [(k, pt[0], pt[1] - .42 * k / _KM) for k in (12, 6, 3, 1.5) if k >= w2 * .97 and k < w * 1.9]
             with ThreadPoolExecutor(3) as ex: s["tiles"] = list(ex.map(lambda a: tuile_ign(*a), todo))
             if it.get("route"):
                 r = it["route"].upper().replace(" ", ""); imp = ("1", "2") if r[0] in "AN" else ("1", "2", "3", "4")

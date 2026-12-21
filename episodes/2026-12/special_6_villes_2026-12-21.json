@@ -1,0 +1,182 @@
+{
+ "format": "special",
+ "label": "Le 71 en 6 villes",
+ "date_label": "Le saviez-vous ?",
+ "accroche": "La plus grande ville du 71 n’est pas Mâcon",
+ "question": "Quelle ville du 71 voulez-vous découvrir ensuite ?",
+ "fin_ecran": "Proposez votre commune",
+ "villes_intro": true,
+ "couverture": {
+  "titre": "La plus grande ville du 71 n’est pas Mâcon",
+  "lieu": "Saône-et-Loire",
+  "carte": "departement"
+ },
+ "voix": {
+  "intro": "La plus grande ville de Saône-et-Loire, ce n’est pas Mâcon. Salut, je suis Noah, voici le 71 en six villes.",
+  "fin": "Quelle ville voulez-vous découvrir ensuite ? Dites-le en commentaire, et abonnez-vous."
+ },
+ "items": [
+  {
+   "commune": "Chalon-sur-Saône",
+   "label_carte": "Chalon",
+   "title": "La plus peuplée du département",
+   "short": "Chalon",
+   "point": [
+    4.855851,
+    46.780133
+   ],
+   "lieu_precis": "Musée Nicéphore Niépce",
+   "largeur_vue_m": 900,
+   "photo_lieu": false,
+   "source": "Insee (population 2023), Universalis",
+   "voix": "C’est Chalon-sur-Saône, avec 45 000 habitants. C’est là qu’est né Nicéphore Niépce, l’inventeur de la photographie.",
+   "points": [
+    [
+     "45 000 habitants",
+     "Première ville de Saône-et-Loire",
+     "45 000"
+    ],
+    [
+     "Nicéphore Niépce",
+     "Inventeur de la photographie, né en 1765",
+     "nicéphore"
+    ]
+   ]
+  },
+  {
+   "commune": "Le Creusot",
+   "label_carte": "Le Creusot",
+   "title": "Un marteau-pilon géant",
+   "short": "Le Creusot",
+   "point": [
+    4.432895,
+    46.786643
+   ],
+   "lieu_precis": "Marteau-pilon",
+   "largeur_vue_m": 900,
+   "photo_lieu": false,
+   "source": "ASME, office de tourisme",
+   "voix": "Au Creusot, en 1876, les usines Schneider construisent un marteau-pilon de 100 tonnes. Il est resté des années le plus puissant du monde.",
+   "points": [
+    [
+     "Construit en 1876",
+     "Par les usines Schneider",
+     "1876"
+    ],
+    [
+     "100 tonnes",
+     "Longtemps le plus puissant du monde",
+     "100 tonnes"
+    ]
+   ]
+  },
+  {
+   "commune": "Montceau-les-Mines",
+   "label_carte": "Montceau",
+   "title": "La ville née du charbon",
+   "short": "Montceau",
+   "point": [
+    4.362569,
+    46.67431
+   ],
+   "lieu_precis": "Hôtel de ville",
+   "largeur_vue_m": 900,
+   "photo_lieu": false,
+   "source": "Région BFC (Patrimoine), musée de la Mine",
+   "voix": "Montceau-les-Mines est née du charbon. La commune est créée en 1856. L’extraction s’arrête définitivement en 2000.",
+   "points": [
+    [
+     "Créée en 1856",
+     "Grâce aux mines et au canal",
+     "la commune"
+    ],
+    [
+     "Fin du charbon en 2000",
+     "Le fond avait fermé en 1992",
+     "l’extraction"
+    ]
+   ]
+  },
+  {
+   "commune": "Paray-le-Monial",
+   "label_carte": "Paray",
+   "title": "Une ville de pèlerinage",
+   "short": "Paray",
+   "point": [
+    4.121756,
+    46.449889
+   ],
+   "lieu_precis": "Basilique du Sacré-Cœur",
+   "largeur_vue_m": 900,
+   "photo_lieu": false,
+   "source": "Vatican, diocèse d’Autun",
+   "voix": "Paray-le-Monial est une ville de pèlerinage, connue pour sa basilique du Sacré-Cœur. Le pape Jean-Paul II y est venu en octobre 1986.",
+   "points": [
+    [
+     "Basilique du Sacré-Cœur",
+     "Haut lieu du culte du Sacré-Cœur",
+     "basilique"
+    ],
+    [
+     "Visite de Jean-Paul II",
+     "Le 5 octobre 1986",
+     "le pape"
+    ]
+   ]
+  },
+  {
+   "commune": "Cluny",
+   "label_carte": "Cluny",
+   "title": "Une église géante au Moyen Âge",
+   "short": "Cluny",
+   "point": [
+    4.659447,
+    46.434667
+   ],
+   "lieu_precis": "Abbaye de Cluny",
+   "largeur_vue_m": 900,
+   "photo_lieu": false,
+   "source": "Ministère de la Culture, BnF",
+   "voix": "À Cluny, l’abbaye est fondée en 910. Son église a été la plus grande du monde, jusqu’au seizième siècle.",
+   "points": [
+    [
+     "Abbaye fondée en 910",
+     "Par Guillaume le Pieux",
+     "l’abbaye"
+    ],
+    [
+     "Plus grande église du monde",
+     "Jusqu’au XVIe siècle",
+     "la plus grande"
+    ]
+   ]
+  },
+  {
+   "commune": "Mâcon",
+   "label_carte": "Mâcon",
+   "title": "Deuxième ville, mais préfecture",
+   "short": "Mâcon",
+   "point": [
+    4.834985,
+    46.306984
+   ],
+   "lieu_precis": "Préfecture",
+   "largeur_vue_m": 900,
+   "photo_lieu": false,
+   "source": "Insee (population 2023), Ville de Mâcon",
+   "voix": "Et Mâcon ? 35 000 habitants, mais c’est elle, le chef-lieu du département, depuis 1790. C’est aussi la ville natale de Lamartine.",
+   "points": [
+    [
+     "Chef-lieu depuis 1790",
+     "35 000 habitants",
+     "35 000"
+    ],
+    [
+     "Alphonse de Lamartine",
+     "Né à Mâcon en 1790",
+     "c’est aussi"
+    ]
+   ]
+  }
+ ]
+}
