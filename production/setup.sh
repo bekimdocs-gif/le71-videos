@@ -18,6 +18,7 @@ if ! fc-list | grep -qi "Inter"; then
   done
 fi
 fc-cache -f >/dev/null
+python3 -c "import cv2" 2>/dev/null || pip install -q --break-system-packages opencv-python-headless >/dev/null 2>&1 || pip install -q opencv-python-headless   # style satellite
 # voix de secours de Noah (masculine)
 for e in onnx onnx.json; do
   [ -f "$KIT/voice/fr_FR-tom-medium.$e" ] || curl -sSfL -o "$KIT/voice/fr_FR-tom-medium.$e" \

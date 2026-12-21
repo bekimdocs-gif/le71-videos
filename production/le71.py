@@ -50,7 +50,7 @@ def text(ctx, s, x, y, fam, size, col, align="l", italic=True, bold=False, alpha
 def wrap(ctx, s, fam, size, maxw, italic=True, bold=False):
     font(ctx, fam, size, italic, bold)
     lines, cur = [], ""
-    for wd in s.split():
+    for wd in s.split(" "):
         tst = (cur + " " + wd).strip()
         if tw(ctx, tst) <= maxw: cur = tst
         else: lines.append(cur); cur = wd
@@ -1352,6 +1352,7 @@ def _jaune():
     if EP.get("format") == "debat":
         sys.exit("ERREUR : le format « debat » n'existe pas encore en charte jaune ; aucun rendu dans l'ancienne charte")
     sys.path.insert(0, HERE)
+    if not os.path.exists(os.path.join(HERE, "le71_jaune.py")): sys.path.insert(1, "/home/claude/le71-videos/production")   # atelier copié sans ce fichier
     import le71_jaune
     return le71_jaune
 
@@ -1388,7 +1389,7 @@ def render_scene(fn, dur, out):
     surf = cairo.ImageSurface(cairo.FORMAT_RGB24, W, H); ctx = cairo.Context(surf)
     n = int(round(dur * FPS)); tmp = out[:-4] + ".tmp.mp4"
     p = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "bgr0", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
-                          "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-pix_fmt", "yuv420p", "-r", str(FPS), tmp], stdin=subprocess.PIPE)
+                          "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p", "-r", str(FPS), tmp], stdin=subprocess.PIPE)
     for i in range(n):
         ctx.save(); fn(ctx, i / FPS, dur); ctx.restore(); surf.flush(); p.stdin.write(bytes(surf.get_data()))
     p.stdin.close()

@@ -198,6 +198,23 @@ Même structure que `soir`, avec 1 seul sujet (2 au maximum), `voix` = {"intro":
 - Garder ces 6 villes (lisibles sur la carte). Valeurs `tmax` des villes = pour le lundi ou moyenne de la semaine (le dire dans la voix).
 - 7 jours, lundi → dimanche. Source : Météo-France (ou prévisions publiées citant Météo-France).
 
+### Style « satellite » (21 déc. 2026) — style par défaut de TOUTES les vidéos, en DA jaune
+
+Décision de l'éditeur (21/12/2026) : toutes les prochaines vidéos, programmées ou non, utilisent ce style. Le moteur l'applique tout seul, aucun champ à activer. En cas de contradiction avec la suite de cette section (séquence de chaque sujet, générique, couverture), c'est ce bloc qui compte.
+
+- **Une seule caméra** au-dessus des vraies photos aériennes IGN, qui vole d'une commune à l'autre sans coupure. Commune en relief jaune (contour réel), tracé réel de la route, puis une **fiche** : lieu, titre surligné en jaune, 2 ou 3 points qui apparaissent avec la voix, source.
+- **L'accroche est à l'écran dès la première image** : plus de générique séparé, le logo « 71 FLASH NEWS » reste en haut.
+- **Champ `"points"` à remplir pour chaque sujet** (2 ou 3) : `[["Titre court", "précision", "mot de la voix"], …]`. Titre : 2 à 4 mots. Précision : 8 mots au maximum. Le 3e élément, facultatif, est un mot ou groupe de mots présent dans `voix` : le point apparaît quand Noah le dit. Uniquement des faits de la source, jamais de remplissage : 2 points suffisent. Sans `points`, la fiche affiche `desc`.
+- `"communes": ["Blanzy", "Torcy"]` : sujet entre plusieurs communes (`commune` = la première). Le pointillé qui les relie est un simple trait de liaison, pas un itinéraire.
+- `"route"`, `"sens"`, `"label_carte"`, `"band"`, `"lieu_precis"`, `"largeur_vue_m"` : comme avant. Avec `"adresse"` ou `"point"`, la caméra plonge sur le lieu exact à mi-sujet : vérifier le lieu sur l'aperçu. Ne pas en mettre si la source ne donne pas le lieu précis.
+- `"photo"` (photo de terrain dont on a les droits) : remplace la carte à partir du milieu du sujet. La photo Wikimedia de la commune n'est plus affichée.
+- `"source"` : « Le JSL, 21/12 ». Le moteur ajoute « Source : » et évite le doublon.
+- Titre : 9 mots au maximum (2 lignes). Avec un seul sujet, le sommaire n'est pas affiché ni lu.
+- ALERTE : ouverture rouge conservée, puis vol vers le lieu. Météo : mêmes cartes, posées sur la vue satellite.
+- **Durée du 20 heures : viser 40 à 45 s** (les vidéos de 52-53 s sont vues en entier par 1 à 2 % des gens).
+- Contrôle : la mention « Images aériennes : IGN » doit rester visible. Si la console affiche « style satellite indisponible » ou « OpenCV absent », relancer `bash setup.sh` puis le rendu ; si cela persiste, publier en scènes jaunes classiques et le signaler dans le compte rendu.
+- Code : partie « STYLE SATELLITE » de `le71_jaune.py`.
+
 ### Charte jaune (déc. 2026) — SEULE charte de LE 71
 
 Validée par l'éditeur (19-20 déc. 2026) : toutes les vidéos, programmées ou non, sont en charte jaune. Le moteur l'applique toujours (le champ `"charte"` n'est plus nécessaire ; une autre valeur est ignorée). Le format `debat` n'existe pas encore en jaune : le moteur refuse de le rendre plutôt que de revenir à l'ancienne charte.

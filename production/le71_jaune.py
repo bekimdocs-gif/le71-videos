@@ -489,7 +489,7 @@ def scene_meteo_carte(ctx, t, dur, key="meteo_jour"):
     mini_logo(ctx, 60, 100)
     p = L.eo(L.prog(t, .1, .5))
     T(ctx, mt.get("titre1", "LA MÉTÉO"), 60 - 60 * (1 - p), 360, 140, WHITE, ANTON, alpha=p)
-    T(ctx, mt.get("titre2", "DU JOUR"), 60 - 60 * (1 - p), 500, 140, Y, ANTON, alpha=p)
+    T(ctx, mt.get("titre2", "DE LA SEMAINE" if EP["format"] == "meteo" else "DU JOUR"), 60 - 60 * (1 - p), 500, 140, Y, ANTON, alpha=p)
     if mt.get("periode"): pill(ctx, mt["periode"].upper(), 62, 540, 28, WHITE, BG, a=L.prog(t, .4, .8))
     to_xy = map3d_j(ctx, 490, 1060, 880, t, L.eo(L.prog(t, .5, 1.4)), ky=.9, sway=False, villes=False)
     anc = [to_xy(*v["lonlat"]) for v in mt["villes"]]
@@ -598,7 +598,10 @@ def scene_couverture(ctx, t=0, dur=0):
         cands = [g.get("ortho"), g.get("photo")] if it.get("route") else [g.get("photo"), g.get("ortho")]
         photo = next((c for c in cands if c and os.path.exists(c)), None)
     vy, vh = 240, 760
-    if photo:
+    perso = cv.get("photo") or it.get("photo")
+    if sat_actif() and not (perso and os.path.exists(perso)):
+        sat_couverture(ctx, it if it.get("_sat") else None, vy, vh)
+    elif photo:
         cover_img(ctx, photo, 0, vy, L.W, vh)
     else:
         map3d_j(ctx, L.W / 2, vy + vh / 2 + 40, 900, 0, 1.0, sway=False, villes=False)
@@ -628,10 +631,394 @@ def scene_couverture(ctx, t=0, dur=0):
     T(ctx, "@flashnews71000", L.W / 2, 1800, 34, GREY2, align="c")
 
 
+# ====================================================================================================
+# STYLE « SATELLITE » (demande de l'éditeur, 21 déc. 2026) — style par défaut de TOUTES les vidéos, en charte jaune
+#   une seule caméra au-dessus des vraies photos aériennes IGN, qui vole d'une commune à l'autre sans coupure ;
+#   commune(s) en relief jaune, tracé réel de la route ; fiche : titre surligné + 2 ou 3 points calés sur la voix.
+#   Champs d'un sujet : "points": [["Titre court", "précision", "mot de la voix"], …]  (3e élément facultatif)
+#                       "communes": ["Blanzy", "Torcy"]  (sujet entre plusieurs communes)
+# Sans OpenCV ou sans images IGN, le moteur revient aux scènes jaunes précédentes (message dans la console).
+# ====================================================================================================
+_KX, _KM = math.cos(math.radians(46.65)), 111.32
+DEPV = (4.54, 46.66)
+_TIL = {}
+
+def _sm(x):
+    x = L.clamp(x); return x * x * x * (x * (6 * x - 15) + 10)
+
+def sat_actif():
+    if not (EP.get("_sat_dep")): return False
+    try:
+        import cv2, numpy  # noqa
+        return True
+    except ImportError:
+        return False
+
+def _tuile_sat(path):
+    import cv2
+    if path not in _TIL:
+        im = cv2.imread(path); _TIL[path] = None if im is None else cv2.GaussianBlur(im, (0, 0), .7)
+    return _TIL[path]
+
+def sat_ground(ctx, v, dim, tiles):
+    """peint les photos aériennes pour la vue v = (lon, lat, largeur km, y écran du centre)"""
+    import cv2, numpy as np
+    cv2.setNumThreads(1)
+    lon, lat, w, fy = v; s = L.W / w; todo = []
+    for k, clon, clat, path in sorted(tiles, key=lambda a: a[0]):          # de la plus fine à la plus large
+        hw, hh = k * s / 2, k * 16 / 9 * s / 2
+        cx, cy = L.W / 2 + (clon - lon) * _KX * _KM * s, fy - (clat - lat) * _KM * s
+        a = L.clamp(min(hw - cx, hh - cy, cx + hw - L.W, cy + hh - L.H) / 90)
+        if k == EP["_sat_dep"][-1][0]: a = 1.0
+        if a <= 0: continue
+        im = _tuile_sat(path)
+        if im is None: continue
+        todo.append((im, a, cx - hw, cy - hh, 2 * hw / im.shape[1]))
+        if a >= 1: break
+    out = None
+    for im, a, x0, y0, z in reversed(todo):
+        g = cv2.warpAffine(im, np.float32([[z, 0, x0], [0, z, y0]]), (L.W, L.H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
+        out = g if out is None else cv2.addWeighted(g, a, out, 1 - a, 0)
+    if out is None: fond(ctx); return
+    buf = cv2.cvtColor(cv2.convertScaleAbs(out, alpha=dim), cv2.COLOR_BGR2BGRA)
+    sf = cairo.ImageSurface.create_for_data(buf, cairo.FORMAT_RGB24, L.W, L.H, L.W * 4)
+    ctx.set_source_surface(sf, 0, 0); ctx.paint(); ctx.set_source_rgb(0, 0, 0); sf.finish()
+    for y0, y1, a in ((0, 300, .7), (L.H, 1350, .75)):
+        lg = cairo.LinearGradient(0, y0, 0, y1); lg.add_color_stop_rgba(0, 0, 0, 0, a); lg.add_color_stop_rgba(1, 0, 0, 0, 0)
+        ctx.set_source(lg); ctx.paint()
+    T(ctx, "Images aériennes : IGN", L.W - 40, 76, 24, WHITE, align="r", alpha=.75, bold=False)
+
+def sat_xy(v):
+    lon, lat, w, fy = v; s = L.W / w
+    return lambda a, b: (L.W / 2 + (a - lon) * _KX * _KM * s, fy - (b - lat) * _KM * s)
+
+def vol(A, B, u):
+    """vue entre A et B (u de 0 à 1) ; la caméra prend de la hauteur si les deux lieux sont éloignés"""
+    e = _sm(u); d = math.hypot((B[0] - A[0]) * _KX, B[1] - A[1]) * _KM
+    haut = max(0.0, math.log(max(d * 1.7, 1e-6) / math.sqrt(A[2] * B[2]))) if max(A[2], B[2]) < d * 1.7 else 0.0
+    w = math.exp(math.log(A[2]) * (1 - e) + math.log(B[2]) * e + haut * math.sin(math.pi * e))
+    k = _sm((u - .15) / .7) if haut or abs(A[2] - B[2]) < 1e-6 else 1 - (w - B[2]) / (A[2] - B[2])
+    return (A[0] + (B[0] - A[0]) * k, A[1] + (B[1] - A[1]) * k, w, A[3] + (B[3] - A[3]) * e)
+
+def relief(ctx, f, rings, a, h, op=.88):
+    if a <= 0: return
+    ctx.push_group(); ctx.set_fill_rule(cairo.FILL_RULE_EVEN_ODD); ctx.set_line_join(cairo.LINE_JOIN_ROUND)
+    P = [[f(q[0], q[1]) for q in r] for r in rings]
+    def path(dy):
+        ctx.new_path()
+        for r in P:
+            for i, (x, y) in enumerate(r): (ctx.line_to if i else ctx.move_to)(x, y - dy)
+            ctx.close_path()
+    path(-h * .7); ctx.set_source_rgba(0, 0, 0, .45); ctx.fill()
+    n = max(1, int(h / 2))
+    for i in range(n):
+        k = i / n; path(h * k); ctx.set_source_rgb(.38 + .3 * k, .30 + .26 * k, 0); ctx.fill()
+    path(h); ctx.set_source_rgb(*Y); ctx.fill_preserve(); ctx.set_source_rgb(1, 1, 1); ctx.set_line_width(4); ctx.stroke()
+    ctx.pop_group_to_source(); ctx.paint_with_alpha(a * op)
+
+def etiquette(ctx, s, x, y, a=1.0, size=34):
+    if a <= 0: return
+    w = width(ctx, s, size, INTER) + 32; x = L.clamp(x, w / 2 + 16, L.W - w / 2 - 16)
+    rrect(ctx, x - w / 2, y, w, size * 1.6, 10, BG, a * .92); T(ctx, s, x, y + size * 1.16, size, WHITE, align="c", alpha=a)
+
+def panneau(ctx, num, x, y, a):
+    dep = num.upper().startswith("D"); w = width(ctx, num, 44, ANTON) + 40
+    rrect(ctx, x - w / 2, y - 32, w, 64, 12, Y if dep else (.78, .07, .10), a); T(ctx, num, x, y + 16, 44, BG if dep else WHITE, ANTON, "c", alpha=a)
+
+def _anton_fit(ctx, s, maxw, sizes, maxl):
+    import re
+    s = re.sub(r"(\d) (?=(?:km|kilom|euros?|€|%|ans?|m²|degrés|morts?|bless)\b|[€%])", "\\1\u00a0", " ".join(s.split(" ")), flags=re.I)   # « 119 km/h » jamais coupé
+    s = re.sub(r" (?=[?!:;»])", "\u00a0", s)
+    for size in sizes:
+        ls = wrapj(ctx, s, size, maxw)
+        if len(ls) <= maxl and all(width(ctx, l, size) <= maxw for l in ls):
+            for m in range(int(maxw), int(maxw * .5), -20):          # lignes équilibrées (pas de mot seul à la fin)
+                l2 = wrapj(ctx, s, size, m)
+                if len(l2) != len(ls) or any(width(ctx, l, size) > m for l in l2): break
+                ls = l2
+            return size, ls
+    return sizes[-1], wrapj(ctx, s, sizes[-1], maxw)[:maxl]
+
+def titre_surligne(ctx, lines, x, y, size, t, t0, lh=1.36):
+    """le surlignage jaune balaie le titre, ligne par ligne"""
+    for n, ln in enumerate(lines):
+        w = width(ctx, ln, size); u = L.eio(L.prog(t, t0 + n * .28, t0 + .4 + n * .28))
+        T(ctx, ln, x, y, size, WHITE, ANTON)
+        if u > 0:
+            ctx.save(); ctx.rectangle(x - 16, y - size * 1.25, (w + 32) * u, size * 1.7); ctx.clip()
+            rrect(ctx, x - 14, y - size * 1.04, w + 28, size * 1.26, 10, Y); T(ctx, ln, x, y, size, BG, ANTON); ctx.restore()
+        y += size * lh
+    return y
+
+def _source(s):
+    s = s.strip()
+    while s.lower().startswith("source"): s = s.split(":", 1)[1].strip() if ":" in s else s[6:].strip()
+    return s
+
+def points_de(it):
+    """[(titre, précision, instant 0..1)] ; à défaut de "points", la phrase "desc" """
+    vx = (it.get("voix") or "").lower(); pts = it.get("points") or []; out = []
+    for i, p in enumerate(pts[:3]):
+        p = [p] if isinstance(p, str) else list(p)
+        u = .22 + .56 * i / max(1, len(pts[:3]) - 1) if len(pts) > 1 else .3
+        if len(p) > 2 and p[2]:
+            j = vx.find(p[2].lower())
+            if j >= 0: u = j / max(1, len(vx))
+            else: print("!! mot absent de la voix (point calé automatiquement) :", p[2])
+        out.append((p[0], p[1] if len(p) > 1 else "", u))
+    us = sorted(u for *_, u in out)                          # les points apparaissent toujours dans l'ordre 1, 2, 3
+    return [(p, q, u) for (p, q, _), u in zip(out, us)]
+
+def fiche(ctx, t, dur, it, idx, total, t0):
+    a = L.eo(L.prog(t, t0, t0 + .35)) * (1 - L.prog(t, dur - .3, dur - .06))
+    if a <= 0: return
+    size, lines = _anton_fit(ctx, it["title"], 800, (74, 70, 66, 62), 2)
+    if len(wrapj(ctx, it["title"], size, 800)) > 2: size, lines = _anton_fit(ctx, it["title"], 800, (62, 58, 54, 50), 3)
+    pts = points_de(it); desc = [] if pts else wrapj(ctx, it.get("desc", ""), 34, 790, INTER)[:3]
+    tet = 80 + size * .9 + 10; ht = len(lines) * size * 1.36
+    h = tet + ht + (len(pts) * 90 if pts else len(desc) * 48) + 66
+    x, y, w = 40, 1440 - h + (1 - a) * 60, 880
+    lab = it.get("kicker") or " – ".join(it.get("communes") or [it.get("label_carte") or it["commune"]])
+    if it.get("route") and it["route"].upper() not in lab.upper(): lab = it["route"] + " · " + lab
+    if it.get("sens"): lab += " · " + it["sens"]
+    if it.get("band"): lab += " · " + it["band"]
+    ctx.push_group()
+    rrect(ctx, x, y, w, h, 28, BG, .96); rrect(ctx, x, y + 28, 8, h - 56, 4, Y)
+    ks = 26; lab = lab.upper()
+    while width(ctx, lab, ks, INTER) > 740 and ks > 18: ks -= 1
+    T(ctx, lab, x + 40, y + 54, ks, Y)
+    if total > 1: T(ctx, f"{idx}/{total}", x + w - 36, y + 54, 26, GREY, align="r")
+    yy = titre_surligne(ctx, lines, x + 40, y + tet, size, t, t0 + .35) - size * .9 + 32
+    for n, (p, q, u) in enumerate(pts):
+        ti = max(t0 + .7 + .25 * n, .15 + (dur - .5) * u - .1); b = L.eo(L.prog(t, ti, ti + .35))
+        if b > 0:
+            ox = -30 * (1 - b); rrect(ctx, x + 40 + ox, yy - 36, 56, 56, 14, Y, b); T(ctx, str(n + 1), x + 68 + ox, yy + 7, 36, BG, ANTON, "c", alpha=b)
+            for s, dy, z, col, bo in ((p, -6, 38, WHITE, True), (q, 30, 27, GREY, False)):
+                while width(ctx, s, z, INTER) > 720 and z > 20: z -= 1
+                T(ctx, s, x + 118 + ox, yy + dy, z, col, alpha=b, bold=bo)
+        yy += 90
+    for n, ln in enumerate(desc): T(ctx, ln, x + 40, yy + n * 48, 34, WHITE, alpha=L.prog(t, t0 + .9, t0 + 1.3), bold=False)
+    if it.get("source"): T(ctx, "Source : " + _source(it["source"]), x + 40, y + h - 24, 24, GREY, bold=False)
+    ctx.pop_group_to_source(); ctx.paint_with_alpha(a)
+
+# ---------- scènes ----------
+VOL = 1.9                                                    # durée d'un vol (s)
+def _dep(w): return (DEPV[0], DEPV[1], w * 1.07, 655)
+def _derive(v, k): return (v[0], v[1], v[2] * k, v[3])
+def _vue(it): return tuple(it["_sat"]["vue"])
+def _fin_vue(it):
+    s = it["_sat"]; return _derive(tuple(s["vue2"]) if s.get("vue2") else _vue(it), .97)
+def _tiles(*its): return list(EP["_sat_dep"]) + [q for it in its if it for q in it["_sat"]["tiles"]]
+
+def sat_couverture(ctx, it, vy, vh):
+    """visuel de la couverture : la commune du sujet n°1 en relief sur la vue satellite"""
+    ctx.save(); ctx.rectangle(0, vy, L.W, vh); ctx.clip()
+    if it:
+        s = it["_sat"]; v = (s["vue"][0], s["vue"][1], s["vue"][2] * 1.05, vy + vh * .46); f = sat_xy(v); sat_ground(ctx, v, .6, _tiles(it))
+        for c in s["communes"]: relief(ctx, f, c["rings"], 1, 24, .9)
+        if s.get("route"):
+            ctx.set_line_join(cairo.LINE_JOIN_ROUND); ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+            for wd, col in ((28, (0, 0, 0)), (17, WHITE)):
+                ctx.new_path()
+                for ln in s["route"]:
+                    for k, q in enumerate(ln): (ctx.line_to if k else ctx.move_to)(*f(*q))
+                ctx.set_source_rgb(*col); ctx.set_line_width(wd); ctx.stroke()
+        for c in s["communes"]: x, y = f(*c["centre"]); pin(ctx, x, y - 24, 1.3)
+    else:
+        v = _dep(175); sat_ground(ctx, v, .6, _tiles()); relief(ctx, sat_xy(v), [dep_lonlat()[::3]], 1, 26, .9)
+    ctx.restore()
+
+def sat_intro(ctx, t, dur):
+    v = _dep(168 + 47 * (1 - L.eo(L.prog(t, 0, 2.2))) + 3 * (1 - t / dur)); sat_ground(ctx, v, .62, _tiles())
+    relief(ctx, sat_xy(v), [dep_lonlat()[::3]], 1, 26 * L.eo(L.prog(t, -.4, .5)), .9)
+    a = 1 - L.prog(t, dur - .25, dur - .03)
+    ctx.push_group()
+    tuile(ctx, 130, 200, 140); T(ctx, "FLASH NEWS", 226, 196, 62, WHITE, ANTON)
+    T(ctx, (fmt_label() + " · " + EP.get("date_label", "")).upper(), 228, 242, 28, Y)
+    acc = EP.get("accroche") or fmt_label()
+    size, ls = _anton_fit(ctx, acc.upper(), 820, range(150, 82, -6), 3)
+    y = 1420 - (len(ls) - 1) * size * 1.36
+    k = 1 + .05 * (1 - L.eo(L.prog(t, 0, .5))); ctx.translate(60, 1300); ctx.scale(k, k); ctx.translate(-60, -1300)
+    for ln in ls: rrect(ctx, 46, y - size * 1.04, width(ctx, ln, size) + 28, size * 1.26, 12, BG, .92); y += size * 1.36
+    titre_surligne(ctx, ls, 60, 1420 - (len(ls) - 1) * size * 1.36, size, t + .3, 0)
+    ctx.pop_group_to_source(); ctx.paint_with_alpha(a)
+    if a >= 1: sous_titres(ctx, t, dur, EP["voix"]["intro"], 60, 1506, 820, 40)
+
+def sat_ouverture(ctx, t, dur):
+    v = _dep(168 - 4 * t / dur); f = sat_xy(v); sat_ground(ctx, v, .62, _tiles())
+    relief(ctx, f, [dep_lonlat()[::3]], 1, 26, .9)
+    tuile(ctx, 130, 200, 140); T(ctx, "AU SOMMAIRE", 226, 222, 70, WHITE, ANTON, alpha=L.prog(t, 0, .3))
+    vus = set(); k = 0; labs = []
+    for it in EP["items"]:
+        lb = it.get("label_carte", it["commune"])
+        if lb in vus: continue
+        vus.add(lb); p = L.prog(t, .3 + k * .3, .7 + k * .3); k += 1
+        if p <= 0: continue
+        x, y = f(*(it["_sat"]["pt"])); y -= 26; pin(ctx, x, y - 90 * (1 - L.eback(p)), .95, p)
+        ly = y + 10
+        while any(abs(ly - q[1]) < 56 and abs(x - q[0]) < 300 for q in labs): ly += 58
+        labs.append((x, ly, lb, p))
+    for x, ly, lb, p in labs: etiquette(ctx, lb, x, ly, p, 28)
+    items = EP.get("sommaire_items") or EP["items"]; y = 1420 - (len(items) - 1) * 108; a = 1 - L.prog(t, dur - .25, dur - .03)
+    for i, it in enumerate(items):
+        p = L.eo(L.prog(t, .4 + i * .3, .8 + i * .3)) * a
+        if p > 0:
+            ox = 60 * (1 - p); rrect(ctx, 40 + ox, y - 62, 880, 92, 20, BG, .95 * p); rrect(ctx, 56 + ox, y - 46, 60, 60, 14, Y, p)
+            T(ctx, str(i + 1), 86 + ox, y, 40, BG, ANTON, "c", alpha=p); s = it.get("short", it.get("title", "")); z = 40
+            while width(ctx, s, z, INTER) > 750 and z > 24: z -= 1
+            T(ctx, s, 138 + ox, y - 2, z, WHITE, alpha=p)
+        y += 108
+    if a >= 1: sous_titres(ctx, t, dur, EP["voix"]["sommaire"], 60, 1510, 820, 40)
+
+def sat_item(ctx, t, dur, it, idx, total, prec, depart):
+    s = it["_sat"]; B = _vue(it); t2 = max(VOL + 2.6, dur * .55) if s.get("vue2") else None
+    def cam(x):
+        if x < VOL: return vol(depart, _derive(B, 1.0), x / VOL)
+        if t2 and x > t2: return _derive(vol(B, tuple(s["vue2"]), (x - t2) / 1.5), 1 - .03 * L.prog(x, t2, dur))
+        return _derive(B, 1.0 if t2 else 1 - .03 * L.prog(x, VOL, dur))
+    v = cam(t); f = sat_xy(v)
+    r0 = VOL * .72; foc = L.prog(t, r0, r0 + .5) * (1 - L.prog(t, dur - .3, dur)); pr2 = L.prog(t, t2 + .5, t2 + 1.2) if t2 else 0
+    first = prec is None; d0 = .62 if first else 1.0
+    sat_ground(ctx, v, L.clamp(d0 + (1 - d0) * L.prog(t, 0, .6) - .52 * foc * (1 - .75 * pr2), .3, 1), _tiles(prec, it))
+    if first: relief(ctx, f, [dep_lonlat()[::3]], 1 - L.prog(t, .2, .8), 26, .9)
+    path_ll(ctx, f, dep_lonlat()); ctx.set_source_rgba(*Y, .9 * (1 - foc) * (L.prog(t, .2, .8) if first else 1)); ctx.set_line_width(5); ctx.stroke()
+    out = 1 - L.prog(t, dur - .3, dur - .03); a = L.prog(t, r0, r0 + .4) * out; h = 22 * L.eo(L.prog(t, r0, r0 + .5))
+    for c in s["communes"]: relief(ctx, f, c["rings"], a * (1 - pr2), h, .86)
+    if pr2 > 0:
+        for c in s["communes"]:
+            for r in c["rings"]: path_ll(ctx, f, r); ctx.set_source_rgba(*Y, pr2 * out); ctx.set_line_width(5); ctx.stroke()
+    if a > 0 and s.get("route"):
+        ctx.save(); ctx.rectangle(0, 0, L.W, L.H * L.eio(L.prog(t, r0 + .15, r0 + 1.05))); ctx.clip()
+        ctx.set_line_join(cairo.LINE_JOIN_ROUND); ctx.set_line_cap(cairo.LINE_CAP_ROUND); op = a * (1 - .45 * pr2)
+        for wd, col, al in ((26, (0, 0, 0), .9), (15, WHITE, 1)):
+            ctx.new_path()
+            for ln in s["route"]:
+                for k, q in enumerate(ln): (ctx.line_to if k else ctx.move_to)(*f(*q))
+            ctx.set_source_rgba(*col, al * op); ctx.set_line_width(wd); ctx.stroke()
+        ctx.restore()
+    C = [f(*c["centre"]) for c in s["communes"]]; C = [(x, y - h) for x, y in C]
+    b = L.prog(t, r0 + .4, r0 + .75) * a * (1 - pr2)
+    if len(C) > 1 and b > 0:                                 # simple trait de liaison entre deux communes (pas un itinéraire)
+        for (x1, y1), (x2, y2) in zip(C, C[1:]):
+            u = L.eio(L.prog(t, r0 + .4, r0 + 1.2)); mx, my = (x1 + x2) / 2 - (y1 - y2) * .28, (y1 + y2) / 2 + (x1 - x2) * .28
+            ctx.save(); ctx.set_line_cap(cairo.LINE_CAP_ROUND); ctx.new_path()
+            for k in range(41):
+                z = u * k / 40; ctx.line_to((1 - z) ** 2 * x1 + 2 * z * (1 - z) * mx + z * z * x2, (1 - z) ** 2 * y1 + 2 * z * (1 - z) * my + z * z * y2)
+            p = ctx.copy_path(); ctx.set_source_rgba(0, 0, 0, .95 * b); ctx.set_line_width(14); ctx.stroke()
+            ctx.append_path(p); ctx.set_source_rgba(1, 1, 1, b); ctx.set_line_width(6); ctx.set_dash([16, 16], -t * 60); ctx.stroke(); ctx.restore()
+    for (x, y), c in zip(C, s["communes"]):
+        if b > 0: pin(ctx, x, y - 60 * (1 - b), 1.05, b); etiquette(ctx, c["nom"].upper(), x, y + 12, b)
+    if s.get("route") and b > 0:
+        q = min((q for ln in s["route"] for q in ln), key=lambda q: abs(f(*q)[1] - 300) + (0 if 60 < f(*q)[0] < 1020 else 9999)); x, y = f(*q)
+        if 0 < x < L.W and 0 < y < 800: panneau(ctx, it["route"].upper(), x, y, b)
+    if pr2 > 0:
+        x, y = f(*s["pt"]); pin(ctx, x, y - 60 * (1 - pr2), 1.25, pr2 * out); etiquette(ctx, it.get("lieu_precis") or it.get("adresse") or s["communes"][0]["nom"], x, y + 12, pr2 * out)
+    tuile(ctx, 92, 150, 88, L.prog(t, .4, .8) if first else 1, le=False)
+    if it.get("photo") and os.path.exists(it["photo"]):      # vraie photo de terrain, si l'éditeur en a une
+        ph = L.prog(t, dur * .5, dur * .5 + .4) * out
+        if ph > 0: cover_img(ctx, it["photo"], 0, 0, L.W, 800, z=1 + .05 * t / dur, a=ph)
+    fiche(ctx, t, dur, it, idx, total, r0 + .3)
+    if t < dur - .1: sous_titres(ctx, t, dur, it.get("voix", ""), 66, 1500, 820, 42)
+
+def sat_fin(ctx, t, dur, prec, depart):
+    v = vol(depart, _dep(172), t / 1.6) if t < 1.6 else _dep(172 - 4 * L.prog(t, 1.6, dur)); n = L.prog(t, .9, 1.5)
+    if prec is None: n = 1
+    sat_ground(ctx, v, 1 - .4 * n, _tiles(prec)); f = sat_xy(v)
+    path_ll(ctx, f, dep_lonlat()); ctx.set_source_rgba(*Y, 1 - n); ctx.set_line_width(5); ctx.stroke()
+    relief(ctx, f, [dep_lonlat()[::3]], n, 26 * n, .9)
+    a = L.eo(L.prog(t, .15, .55))
+    tuile(ctx, 130, 200, 140, a); T(ctx, "FLASH NEWS", 226, 196, 62, WHITE, ANTON, alpha=a); T(ctx, "@flashnews71000", 228, 242, 28, Y, alpha=a)
+    y = 1130
+    if EP.get("question"):
+        size, ls = _anton_fit(ctx, EP["question"].upper().replace(" ?", "\u00a0?"), 820, range(104, 58, -4), 3); y = 1290 - (len(ls) - 1) * size * 1.36
+        ctx.push_group(); yy = y
+        for ln in ls: rrect(ctx, 46, yy - size * 1.04, width(ctx, ln, size) + 28, size * 1.26, 12, BG, .92); yy += size * 1.36
+        titre_surligne(ctx, ls, 60, y, size, t, .5); ctx.pop_group_to_source(); ctx.paint_with_alpha(a)
+        T(ctx, "Répondez en commentaire", 62, 1362, 34, WHITE, alpha=a)
+    c = L.eo(L.prog(t, 1.0, 1.4)); pill(ctx, "+  Abonnez-vous", 60, 1396 - abs(math.sin(t * math.pi)) * 8, 38, Y, BG, a=c)
+    nxt = EP.get("fin_ecran") or {"matin": "Rendez-vous ce soir à 20h", "soir": "Rendez-vous demain matin", "meteo": "Bonne semaine à tous",
+                                  "special": "Rendez-vous au prochain flash", "alerte": "Restez prudents"}.get(EP["format"], "")
+    z = 30
+    while width(ctx, nxt, z, INTER) > 440 and z > 18: z -= 1
+    T(ctx, nxt, 480, 1444, z, WHITE, alpha=c)
+
+def sat_meteo(fn):
+    """page météo de la charte jaune, posée sur la vue satellite du département"""
+    def g(ctx, t, dur):
+        global fond, entree, barres
+        sv = fond, entree, barres
+        fond = lambda c: sat_ground(c, _dep(240 - 6 * t / dur), .45, _tiles()); entree = lambda *a: None; barres = lambda *a: None
+        try: fn(ctx, t, dur)
+        finally: fond, entree, barres = sv
+    return g
+
+def sat_plan():
+    sc = []; fm = EP["format"]; its = EP.get("items", []) if fm != "meteo" else []
+    if fm == "alerte": sc.append(("alerte", scene_alerte, EP["voix"]["intro"], .3))
+    else: sc.append(("intro", sat_intro, EP["voix"]["intro"], .35))
+    if fm == "meteo":
+        sc.append(("carte", sat_meteo(lambda c, t, d: scene_meteo_carte(c, t, d, "carte")), EP["voix"]["carte"], .3))
+        sc.append(("semaine", sat_meteo(scene_meteo_semaine), EP["voix"]["semaine"], .3))
+    elif fm != "alerte":
+        if EP["voix"].get("sommaire") and len(its) > 1: sc.append(("ouverture", sat_ouverture, EP["voix"]["sommaire"], .3))
+        if EP.get("meteo") and EP["voix"].get("meteo"): sc.append(("meteo_jour", sat_meteo(scene_meteo_carte), EP["voix"]["meteo"], .3))
+    prec, dep = None, _dep(164 if any(k == "ouverture" for k, *_ in sc) else 168)
+    for i, it in enumerate(its):
+        sc.append((f"sujet{i+1}", (lambda it, i, p, d0: (lambda c, t, d: sat_item(c, t, d, it, i + 1, len(its), p, d0)))(it, i, prec, dep), it["voix"], .3))
+        prec, dep = it, _fin_vue(it)
+    sc.append(("fin", (lambda p, d0: (lambda c, t, d: sat_fin(c, t, d, p, d0)))(prec, dep), EP["voix"]["fin"], .9))
+    return sc
+
+# ---------- préparation : photos aériennes emboîtées, contours, route ----------
+def sat_prepare(ep):
+    import le71_geo as G
+    from concurrent.futures import ThreadPoolExecutor
+    ep.pop("_sat_dep", None)
+    def tuile_ign(k, lon, lat):
+        dx, dy = k / _KM / _KX / 2, k * 16 / 9 / _KM / 2
+        import urllib.parse
+        q = urllib.parse.urlencode(dict(SERVICE="WMS", VERSION="1.3.0", REQUEST="GetMap", LAYERS="ORTHOIMAGERY.ORTHOPHOTOS", STYLES="", CRS="EPSG:4326",
+            BBOX=f"{lat-dy:.6f},{lon-dx:.6f},{lat+dy:.6f},{lon+dx:.6f}", WIDTH=2000, HEIGHT=3556, FORMAT="image/jpeg"))
+        def tel():
+            d = G._get(G.GEOPF + "/wms-r?" + q, 120, binary=True)
+            if d[:2] != b"\xff\xd8": raise ValueError("réponse IGN invalide")
+            return d
+        return (k, lon, lat, G._cached("sat_" + G._h(q) + ".jpg", tel))
+    try:
+        base = [tuile_ign(k, 4.54, 46.62) for k in (170, 330)]
+        for it in ep.get("items", []):
+            g = it.get("_geo") or {}; noms = it.get("communes") or [it["commune"]]; cs = [c for c in map(G.commune, noms) if c]
+            if not cs: raise ValueError("commune introuvable : " + ", ".join(noms))
+            b = (min(c["bbox"][0] for c in cs), min(c["bbox"][1] for c in cs), max(c["bbox"][2] for c in cs), max(c["bbox"][3] for c in cs))
+            w = max(6.0, (b[2] - b[0]) * _KX * _KM / .78, (b[3] - b[1]) * _KM * L.W / 560)
+            vue = ((b[0] + b[2]) / 2, (b[1] + b[3]) / 2, w, 450)
+            precis = bool(it.get("point")); pt = tuple(it["point"]) if precis else G.centroid(cs[0])
+            s = dict(vue=vue, pt=pt, tiles=[], communes=[dict(nom=c["nom"], centre=G.centroid(c), rings=[[(round(x, 5), round(y, 5)) for x, y in r] for r in c["rings"]]) for c in cs])
+            mini = w; todo = [(k, vue[0], vue[1] - .42 * k / _KM) for k in (90, 46, 24, 12) if k * 1.0 >= w * .97]
+            if precis:
+                w2 = float(it.get("largeur_vue_m", 2600)) / 1000; s["vue2"] = (pt[0], pt[1], w2, 450)
+                todo += [(k, pt[0], pt[1] - .42 * k / _KM) for k in (12, 6, 3) if k >= w2 * .97 and k < w * 1.9]
+            with ThreadPoolExecutor(3) as ex: s["tiles"] = list(ex.map(lambda a: tuile_ign(*a), todo))
+            if it.get("route"):
+                r = it["route"].upper().replace(" ", ""); imp = ("1", "2") if r[0] in "AN" else ("1", "2", "3", "4")
+                hx, hy = w * .75 / _KM / _KX, w * 1.5 / _KM
+                try: s["route"] = [G.simplify(q["pts"], .00008) for q in G.routes((vue[0] - hx, vue[1] - hy, vue[0] + hx, vue[1] + hy * .5), imp) if G.route_match(q["num"], r)]
+                except Exception as e: print("route IGN indisponible :", repr(e)[:150])
+                s["route"] = s.get("route") or g.get("route_sujet") or []
+                if not s["route"]: print("!! route", it["route"], "introuvable dans la vue de", noms)
+            it["_sat"] = s
+        ep["_sat_dep"] = base
+    except Exception as e:
+        print("ATTENTION : style satellite indisponible, scènes jaunes classiques utilisées :", repr(e)[:250])
+
+
 # ---------- plan ----------
 def plan(le71, ep):
     global L, EP, PARTS
     L, EP = le71, ep
+    if sat_actif():
+        PARTS = []
+        return sat_plan()
     item = lambda it, i, n, k: (lambda c, t, d: scene_item(c, t, d, it, i + 1, n, k))
     sc = []
     if EP["format"] == "alerte":
@@ -663,6 +1050,16 @@ def cover(le71, ep):
     return scene_couverture
 
 def prepare(le71, ep):
+    global L, EP
+    L, EP = le71, ep
+    _prepare_geo(ep)
+    try:
+        import cv2  # noqa
+    except ImportError:
+        ep.pop("_sat_dep", None); print("ATTENTION : OpenCV absent (bash setup.sh), style satellite indisponible"); return
+    sat_prepare(ep)
+
+def _prepare_geo(ep):
     """avant le rendu : contours, routes, photo aérienne et photo de chaque sujet (mis en cache)"""
     import le71_geo as G
     for it in ep.get("items", []):
